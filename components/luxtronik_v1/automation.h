@@ -37,7 +37,7 @@ namespace esphome::luxtronik_v1
     {
     public:
         RequestDatasetsAction(Luxtronik *luxtronik)
-            : m_luxtronik(luxtronik)
+            : m_luxtronik {luxtronik}
         {
         }
 
@@ -54,9 +54,8 @@ namespace esphome::luxtronik_v1
     {
     public:
         SetOperationalModeAction(Luxtronik *luxtronik, uint8_t mode_type)
-            : m_luxtronik(luxtronik)
-            , m_mode_type(static_cast<Luxtronik::OperationalModeType>(mode_type))
-            , m_operational_mode_value()
+            : m_luxtronik {luxtronik}
+            , m_mode_type {static_cast<Luxtronik::OperationalModeType>(mode_type)}
         {
         }
 
@@ -73,15 +72,14 @@ namespace esphome::luxtronik_v1
     protected:
         Luxtronik *m_luxtronik;
         Luxtronik::OperationalModeType m_mode_type;
-        TemplatableValue<uint8_t, Ts...> m_operational_mode_value;
+        TemplatableValue<uint8_t, Ts...> m_operational_mode_value {};
     };
 
     template<typename... Ts> class SetHotWaterSetTemperatureAction : public Action<Ts...>
     {
     public:
         SetHotWaterSetTemperatureAction(Luxtronik *luxtronik)
-            : m_luxtronik(luxtronik)
-            , m_set_temperature_value()
+            : m_luxtronik {luxtronik}
         {
         }
 
@@ -97,22 +95,14 @@ namespace esphome::luxtronik_v1
 
     protected:
         Luxtronik *m_luxtronik;
-        TemplatableValue<float, Ts...> m_set_temperature_value;
+        TemplatableValue<float, Ts...> m_set_temperature_value {};
     };
 
     template<typename... Ts> class SetHotWaterOffTimesWeekAction : public Action<Ts...>
     {
     public:
         SetHotWaterOffTimesWeekAction(Luxtronik *luxtronik)
-            : m_luxtronik(luxtronik)
-            , m_start_1_hour_value()
-            , m_start_1_minute_value()
-            , m_end_1_hour_value()
-            , m_end_1_minute_value()
-            , m_start_2_hour_value()
-            , m_start_2_minute_value()
-            , m_end_2_hour_value()
-            , m_end_2_minute_value()
+            : m_luxtronik {luxtronik}
         {
         }
 
@@ -171,14 +161,14 @@ namespace esphome::luxtronik_v1
 
     protected:
         Luxtronik *m_luxtronik;
-        TemplatableValue<uint8_t, Ts...> m_start_1_hour_value;
-        TemplatableValue<uint8_t, Ts...> m_start_1_minute_value;
-        TemplatableValue<uint8_t, Ts...> m_end_1_hour_value;
-        TemplatableValue<uint8_t, Ts...> m_end_1_minute_value;
-        TemplatableValue<uint8_t, Ts...> m_start_2_hour_value;
-        TemplatableValue<uint8_t, Ts...> m_start_2_minute_value;
-        TemplatableValue<uint8_t, Ts...> m_end_2_hour_value;
-        TemplatableValue<uint8_t, Ts...> m_end_2_minute_value;
+        TemplatableValue<uint8_t, Ts...> m_start_1_hour_value {};
+        TemplatableValue<uint8_t, Ts...> m_start_1_minute_value {};
+        TemplatableValue<uint8_t, Ts...> m_end_1_hour_value {};
+        TemplatableValue<uint8_t, Ts...> m_end_1_minute_value {};
+        TemplatableValue<uint8_t, Ts...> m_start_2_hour_value {};
+        TemplatableValue<uint8_t, Ts...> m_start_2_minute_value {};
+        TemplatableValue<uint8_t, Ts...> m_end_2_hour_value {};
+        TemplatableValue<uint8_t, Ts...> m_end_2_minute_value {};
     };
 
     template<typename... Ts> class SetHeatingCurvesAction : public Action<Ts...>
@@ -186,15 +176,6 @@ namespace esphome::luxtronik_v1
     public:
         SetHeatingCurvesAction(Luxtronik *luxtronik)
             : m_luxtronik(luxtronik)
-            , m_hc_return_offset_value()
-            , m_hc_endpoint_value()
-            , m_hc_parallel_shift_value()
-            , m_hc_night_setback_value()
-            , m_hc_const_return_value()
-            , m_mc1_endpoint_value()
-            , m_mc1_parallel_shift_value()
-            , m_mc1_night_setback_value()
-            , m_mc1_const_flow_value()
         {
         }
 
@@ -270,14 +251,14 @@ namespace esphome::luxtronik_v1
 
     protected:
         Luxtronik *m_luxtronik;
-        TemplatableValue<float, Ts...> m_hc_return_offset_value;
-        TemplatableValue<float, Ts...> m_hc_endpoint_value;
-        TemplatableValue<float, Ts...> m_hc_parallel_shift_value;
-        TemplatableValue<float, Ts...> m_hc_night_setback_value;
-        TemplatableValue<float, Ts...> m_hc_const_return_value;
-        TemplatableValue<float, Ts...> m_mc1_endpoint_value;
-        TemplatableValue<float, Ts...> m_mc1_parallel_shift_value;
-        TemplatableValue<float, Ts...> m_mc1_night_setback_value;
-        TemplatableValue<float, Ts...> m_mc1_const_flow_value;
+        TemplatableValue<float, Ts...> m_hc_return_offset_value {};
+        TemplatableValue<float, Ts...> m_hc_endpoint_value {};
+        TemplatableValue<float, Ts...> m_hc_parallel_shift_value {};
+        TemplatableValue<float, Ts...> m_hc_night_setback_value {};
+        TemplatableValue<float, Ts...> m_hc_const_return_value {};
+        TemplatableValue<float, Ts...> m_mc1_endpoint_value {};
+        TemplatableValue<float, Ts...> m_mc1_parallel_shift_value {};
+        TemplatableValue<float, Ts...> m_mc1_night_setback_value {};
+        TemplatableValue<float, Ts...> m_mc1_const_flow_value {};
     };
 }  // namespace esphome::ferraris

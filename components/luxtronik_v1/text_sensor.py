@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2025 Jens-Uwe Rossbach
+# Copyright (c) 2024-2026 Jens-Uwe Rossbach
 #
 # This code is licensed under the MIT License.
 #
@@ -43,7 +43,8 @@ CONF_BIVALENCE_LEVEL                     = "bivalence_level"
 CONF_OPERATIONAL_STATE                   = "operational_state"
 CONF_HEATING_MODE                        = "heating_mode"
 CONF_HOT_WATER_MODE                      = "hot_water_mode"
-CONF_OUTPUT_MIXER_1                      = "mixer_1_state"
+CONF_MIXER_1_STATE                       = "mixer_1_state"
+CONF_MIXER_2_STATE                       = "mixer_2_state"
 CONF_OPERATING_HOURS_COMPRESSOR_1        = "operating_hours_compressor_1"
 CONF_AVERAGE_OPERATING_TIME_COMPRESSOR_1 = "average_operating_time_compressor_1"
 CONF_OPERATING_HOURS_COMPRESSOR_2        = "operating_hours_compressor_2"
@@ -104,7 +105,10 @@ CONFIG_SCHEMA = cv.Schema(
     cv.Optional(CONF_HOT_WATER_MODE): text_sensor.text_sensor_schema(
         icon = "mdi:water-boiler"
     ),
-    cv.Optional(CONF_OUTPUT_MIXER_1): text_sensor.text_sensor_schema(
+    cv.Optional(CONF_MIXER_1_STATE): text_sensor.text_sensor_schema(
+        icon = "mdi:merge"
+    ),
+    cv.Optional(CONF_MIXER_2_STATE): text_sensor.text_sensor_schema(
         icon = "mdi:merge"
     ),
     cv.Optional(CONF_OPERATING_HOURS_COMPRESSOR_1): text_sensor.text_sensor_schema(

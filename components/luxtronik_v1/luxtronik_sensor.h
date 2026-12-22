@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Jens-Uwe Rossbach
+ * Copyright (c) 2024-2026 Jens-Uwe Rossbach
  *
  * This code is licensed under the MIT License.
  *
@@ -63,7 +63,7 @@
     LOG_TEXT_SENSOR("", type, obj.get_sensor()); \
     if (obj.has_sensor()) \
     { \
-        ESP_LOGCONFIG(TAG, "  Format: %u", obj.get_format()); \
+        ESP_LOGCONFIG(TAG, "  Format: %s", obj.get_format()); \
     }
 #else
 #define LOG_STRING_SENSOR(type, obj)
@@ -77,7 +77,7 @@ namespace esphome::luxtronik_v1
     {
     public:
         LuxtronikSensor(TaskHandler& task_queue)
-            : m_task_handler(task_queue)
+            : m_task_handler {task_queue}
         {
         }
 
@@ -89,7 +89,7 @@ namespace esphome::luxtronik_v1
     {
     public:
         NumericSensor(TaskHandler& task_queue)
-            : LuxtronikSensor(task_queue)
+            : LuxtronikSensor {task_queue}
 #ifdef USE_SENSOR
             , m_sensor(nullptr)
 #endif
@@ -122,7 +122,7 @@ namespace esphome::luxtronik_v1
     {
     public:
         TemperatureSensor(TaskHandler& task_queue)
-            : NumericSensor(task_queue)
+            : NumericSensor {task_queue}
         {
         }
 
@@ -133,7 +133,7 @@ namespace esphome::luxtronik_v1
     {
     public:
         StringSensor(TaskHandler& task_queue)
-            : LuxtronikSensor(task_queue)
+            : LuxtronikSensor {task_queue}
 #ifdef USE_TEXT_SENSOR
             , m_sensor(nullptr)
 #endif

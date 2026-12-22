@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2025 Jens-Uwe Rossbach
+# Copyright (c) 2024-2026 Jens-Uwe Rossbach
 #
 # This code is licensed under the MIT License.
 #
@@ -41,6 +41,7 @@ from .                  import (
 CODEOWNERS = ["@jensrossbach"]
 
 CONF_FLOW_TEMPERATURE                 = "flow_temperature"
+CONF_FLOW_2_TEMPERATURE               = "flow_2_temperature"
 CONF_RETURN_TEMPERATURE               = "return_temperature"
 CONF_RETURN_SET_TEMPERATURE           = "return_set_temperature"
 CONF_HOT_GAS_TEMPERATURE              = "hot_gas_temperature"
@@ -52,6 +53,9 @@ CONF_HEAT_SOURCE_OUTPUT_TEMPERATURE   = "heat_source_output_temperature"
 CONF_MIXED_CIRCUIT_1_TEMPERATURE      = "mixed_circuit_1_temperature"
 CONF_MIXED_CIRCUIT_1_SET_TEMPERATURE  = "mixed_circuit_1_set_temperature"
 CONF_REMOTE_ADJUSTER_TEMPERATURE      = "remote_adjuster_temperature"
+CONF_SOLAR_COLLECTOR_TEMPERATURE      = "solar_collector_temperature"
+CONF_SOLAR_STORAGE_TEMPERATURE        = "solar_storage_temperature"
+CONF_EXTERNAL_SOURCE_TEMPERATURE      = "external_source_temperature"
 CONF_HEATING_CURVE_HC_RETURN_OFFSET   = "heating_curve_hc_return_offset"
 CONF_HEATING_CURVE_HC_ENDPOINT        = "heating_curve_hc_endpoint"
 CONF_HEATING_CURVE_HC_PARALLEL_SHIFT  = "heating_curve_hc_parallel_shift"
@@ -68,6 +72,13 @@ CONFIG_SCHEMA = cv.Schema(
 {
     cv.GenerateID(CONF_LUXTRONIK_ID): cv.use_id(Luxtronik),
     cv.Optional(CONF_FLOW_TEMPERATURE): sensor.sensor_schema(
+        device_class = DEVICE_CLASS_TEMPERATURE,
+        state_class = STATE_CLASS_MEASUREMENT,
+        unit_of_measurement = UNIT_CELSIUS,
+        accuracy_decimals = 1,
+        icon = "mdi:thermometer-chevron-up"
+    ),
+    cv.Optional(CONF_FLOW_2_TEMPERATURE): sensor.sensor_schema(
         device_class = DEVICE_CLASS_TEMPERATURE,
         state_class = STATE_CLASS_MEASUREMENT,
         unit_of_measurement = UNIT_CELSIUS,
@@ -142,6 +153,24 @@ CONFIG_SCHEMA = cv.Schema(
         accuracy_decimals = 1
     ),
     cv.Optional(CONF_REMOTE_ADJUSTER_TEMPERATURE): sensor.sensor_schema(
+        device_class = DEVICE_CLASS_TEMPERATURE,
+        state_class = STATE_CLASS_MEASUREMENT,
+        unit_of_measurement = UNIT_CELSIUS,
+        accuracy_decimals = 1
+    ),
+    cv.Optional(CONF_SOLAR_COLLECTOR_TEMPERATURE): sensor.sensor_schema(
+        device_class = DEVICE_CLASS_TEMPERATURE,
+        state_class = STATE_CLASS_MEASUREMENT,
+        unit_of_measurement = UNIT_CELSIUS,
+        accuracy_decimals = 1
+    ),
+    cv.Optional(CONF_SOLAR_STORAGE_TEMPERATURE): sensor.sensor_schema(
+        device_class = DEVICE_CLASS_TEMPERATURE,
+        state_class = STATE_CLASS_MEASUREMENT,
+        unit_of_measurement = UNIT_CELSIUS,
+        accuracy_decimals = 1
+    ),
+    cv.Optional(CONF_EXTERNAL_SOURCE_TEMPERATURE): sensor.sensor_schema(
         device_class = DEVICE_CLASS_TEMPERATURE,
         state_class = STATE_CLASS_MEASUREMENT,
         unit_of_measurement = UNIT_CELSIUS,

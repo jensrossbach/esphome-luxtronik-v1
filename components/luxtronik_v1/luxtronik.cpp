@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025 Jens-Uwe Rossbach
+ * Copyright (c) 2024-2026 Jens-Uwe Rossbach
  *
  * This code is licensed under the MIT License.
  *
@@ -55,6 +55,9 @@ namespace esphome::luxtronik_v1
     static constexpr const char* const TYPE_HOT_WATER_TEMP_CONFIG           = "3501";
     static constexpr const char* const TYPE_HOT_WATER_MODE                  = "3505";
     static constexpr const char* const TYPE_HOT_WATER_MODE_CONFIG           = "3506";
+    static constexpr const char* const TYPE_COMFORT_TEMPERATURES            = "6100";
+    static constexpr const char* const TYPE_COMFORT_INPUTS                  = "6200";
+    static constexpr const char* const TYPE_COMFORT_OUTPUTS                 = "6300";
 
     static constexpr const char* const TYPE_STORE_CONFIG      = "999";
     static constexpr const char* const TYPE_STORE_CONFIG_ACK  = "993";
@@ -125,102 +128,100 @@ namespace esphome::luxtronik_v1
                     uint16_t request_delay,
                     uint16_t response_timeout,
                     uint16_t max_retries)
-        : PollingComponent()
-        , m_device(uart)
-        , m_sensor_flow_temperature(*this)
-        , m_sensor_return_temperature(*this)
-        , m_sensor_return_set_temperature(*this)
-        , m_sensor_hot_gas_temperature(*this)
-        , m_sensor_outside_temperature(*this)
-        , m_sensor_hot_water_temperature(*this)
-        , m_sensor_hot_water_set_temperature(*this)
-        , m_sensor_heat_source_input_temperature(*this)
-        , m_sensor_heat_source_output_temperature(*this)
-        , m_sensor_mixed_circuit_1_temperature(*this)
-        , m_sensor_mixed_circuit_1_set_temperature(*this)
-        , m_sensor_remote_adjuster_temperature(*this)
-        , m_sensor_defrost_brine_flow(*this)
-        , m_sensor_power_provider_lock_period(*this)
-        , m_sensor_high_pressure_state(*this)
-        , m_sensor_engine_protection(*this)
-        , m_sensor_low_pressure_state(*this)
-        , m_sensor_external_power(*this)
-        , m_sensor_defrost_valve(*this)
-        , m_sensor_hot_water_pump(*this)
-        , m_sensor_floor_heating_pump(*this)
-        , m_sensor_heating_pump(*this)
-        , m_sensor_mixer_1_state(*this)
-        , m_sensor_housing_ventilation(*this)
-        , m_sensor_ventilation_pump(*this)
-        , m_sensor_compressor_1(*this)
-        , m_sensor_compressor_2(*this)
-        , m_sensor_extra_pump(*this)
-        , m_sensor_secondary_heater_1(*this)
-        , m_sensor_secondary_heater_2_failure(*this)
-        , m_sensor_device_type(*this)
-        , m_sensor_firmware_version(*this)
-        , m_sensor_bivalence_level(*this)
-        , m_sensor_operational_state(*this)
-        , m_sensor_heating_curve_hc_return_offset(*this)
-        , m_sensor_heating_curve_hc_endpoint(*this)
-        , m_sensor_heating_curve_hc_parallel_shift(*this)
-        , m_sensor_heating_curve_hc_night_setback(*this)
-        , m_sensor_heating_curve_hc_constant_return(*this)
-        , m_sensor_heating_curve_mc1_endpoint(*this)
-        , m_sensor_heating_curve_mc1_parallel_shift(*this)
-        , m_sensor_heating_curve_mc1_night_setback(*this)
-        , m_sensor_heating_curve_mc1_constant_flow(*this)
-        , m_sensor_heating_mode(*this)
-        , m_sensor_hot_water_mode(*this)
-        , m_sensor_operating_hours_compressor_1(*this)
-        , m_sensor_impulses_compressor_1(*this)
-        , m_sensor_average_operating_time_compressor_1(*this)
-        , m_sensor_operating_hours_compressor_2(*this)
-        , m_sensor_impulses_compressor_2(*this)
-        , m_sensor_average_operating_time_compressor_2(*this)
-        , m_sensor_operating_hours_secondary_heater_1(*this)
-        , m_sensor_operating_hours_secondary_heater_2(*this)
-        , m_sensor_operating_hours_heat_pump(*this)
-        , m_sensor_error_1_code(*this)
-        , m_sensor_error_2_code(*this)
-        , m_sensor_error_3_code(*this)
-        , m_sensor_error_4_code(*this)
-        , m_sensor_error_5_code(*this)
-        , m_sensor_error_1_time(*this)
-        , m_sensor_error_2_time(*this)
-        , m_sensor_error_3_time(*this)
-        , m_sensor_error_4_time(*this)
-        , m_sensor_error_5_time(*this)
-        , m_sensor_deactivation_1_code(*this)
-        , m_sensor_deactivation_2_code(*this)
-        , m_sensor_deactivation_3_code(*this)
-        , m_sensor_deactivation_4_code(*this)
-        , m_sensor_deactivation_5_code(*this)
-        , m_sensor_deactivation_1_time(*this)
-        , m_sensor_deactivation_2_time(*this)
-        , m_sensor_deactivation_3_time(*this)
-        , m_sensor_deactivation_4_time(*this)
-        , m_sensor_deactivation_5_time(*this)
-        , m_sensor_hot_water_off_time_week_start_1(*this)
-        , m_sensor_hot_water_off_time_week_end_1(*this)
-        , m_sensor_hot_water_off_time_week_start_2(*this)
-        , m_sensor_hot_water_off_time_week_end_2(*this)
-        , m_sensor_device_communication(*this)
-        , m_request_delay(request_delay)
-        , m_response_timeout(response_timeout)
-        , m_max_retries(max_retries)
-        , m_response_buffer{}
-        , m_cursor(0)
-        , m_lost_response(false)
-        , m_response_ready(false)
-        , m_slot_block(false)
-        , m_config_response_state(0)
-        , m_retry_count(0)
-        , m_store_config_ack()
-        , m_dataset_list()
-        , m_task_queue()
-        , m_request_queue()
-        , m_timer()
+        : PollingComponent {}
+        , m_device {uart}
+        , m_sensor_flow_temperature {*this}
+        , m_sensor_flow_2_temperature {*this}
+        , m_sensor_return_temperature {*this}
+        , m_sensor_return_set_temperature {*this}
+        , m_sensor_hot_gas_temperature {*this}
+        , m_sensor_outside_temperature {*this}
+        , m_sensor_hot_water_temperature {*this}
+        , m_sensor_hot_water_set_temperature {*this}
+        , m_sensor_heat_source_input_temperature {*this}
+        , m_sensor_heat_source_output_temperature {*this}
+        , m_sensor_mixed_circuit_1_temperature {*this}
+        , m_sensor_mixed_circuit_1_set_temperature {*this}
+        , m_sensor_remote_adjuster_temperature {*this}
+        , m_sensor_solar_collector_temperature {*this}
+        , m_sensor_solar_storage_temperature {*this}
+        , m_sensor_external_source_temperature {*this}
+        , m_sensor_defrost_brine_flow {*this}
+        , m_sensor_power_provider_lock_period {*this}
+        , m_sensor_high_pressure_state {*this}
+        , m_sensor_engine_protection {*this}
+        , m_sensor_low_pressure_state {*this}
+        , m_sensor_external_power {*this}
+        , m_sensor_swimming_pool_thermostat {*this}
+        , m_sensor_defrost_valve {*this}
+        , m_sensor_hot_water_pump {*this}
+        , m_sensor_floor_heating_pump {*this}
+        , m_sensor_floor_heating_pump_2 {*this}
+        , m_sensor_heating_pump {*this}
+        , m_sensor_solar_pump {*this}
+        , m_sensor_swimming_pool_pump {*this}
+        , m_sensor_mixer_1_state {*this}
+        , m_sensor_mixer_2_state {*this}
+        , m_sensor_housing_ventilation {*this}
+        , m_sensor_ventilation_pump {*this}
+        , m_sensor_compressor_1 {*this}
+        , m_sensor_compressor_2 {*this}
+        , m_sensor_extra_pump {*this}
+        , m_sensor_secondary_heater_1 {*this}
+        , m_sensor_secondary_heater_3 {*this}
+        , m_sensor_secondary_heater_2_failure {*this}
+        , m_sensor_device_type {*this}
+        , m_sensor_firmware_version {*this}
+        , m_sensor_bivalence_level {*this}
+        , m_sensor_operational_state {*this}
+        , m_sensor_heating_curve_hc_return_offset {*this}
+        , m_sensor_heating_curve_hc_endpoint {*this}
+        , m_sensor_heating_curve_hc_parallel_shift {*this}
+        , m_sensor_heating_curve_hc_night_setback {*this}
+        , m_sensor_heating_curve_hc_constant_return {*this}
+        , m_sensor_heating_curve_mc1_endpoint {*this}
+        , m_sensor_heating_curve_mc1_parallel_shift {*this}
+        , m_sensor_heating_curve_mc1_night_setback {*this}
+        , m_sensor_heating_curve_mc1_constant_flow {*this}
+        , m_sensor_heating_mode {*this}
+        , m_sensor_hot_water_mode {*this}
+        , m_sensor_operating_hours_compressor_1 {*this}
+        , m_sensor_impulses_compressor_1 {*this}
+        , m_sensor_average_operating_time_compressor_1 {*this}
+        , m_sensor_operating_hours_compressor_2 {*this}
+        , m_sensor_impulses_compressor_2 {*this}
+        , m_sensor_average_operating_time_compressor_2 {*this}
+        , m_sensor_operating_hours_secondary_heater_1 {*this}
+        , m_sensor_operating_hours_secondary_heater_2 {*this}
+        , m_sensor_operating_hours_heat_pump {*this}
+        , m_sensor_error_1_code {*this}
+        , m_sensor_error_2_code {*this}
+        , m_sensor_error_3_code {*this}
+        , m_sensor_error_4_code {*this}
+        , m_sensor_error_5_code {*this}
+        , m_sensor_error_1_time {*this}
+        , m_sensor_error_2_time {*this}
+        , m_sensor_error_3_time {*this}
+        , m_sensor_error_4_time {*this}
+        , m_sensor_error_5_time {*this}
+        , m_sensor_deactivation_1_code {*this}
+        , m_sensor_deactivation_2_code {*this}
+        , m_sensor_deactivation_3_code {*this}
+        , m_sensor_deactivation_4_code {*this}
+        , m_sensor_deactivation_5_code {*this}
+        , m_sensor_deactivation_1_time {*this}
+        , m_sensor_deactivation_2_time {*this}
+        , m_sensor_deactivation_3_time {*this}
+        , m_sensor_deactivation_4_time {*this}
+        , m_sensor_deactivation_5_time {*this}
+        , m_sensor_hot_water_off_time_week_start_1 {*this}
+        , m_sensor_hot_water_off_time_week_end_1 {*this}
+        , m_sensor_hot_water_off_time_week_start_2 {*this}
+        , m_sensor_hot_water_off_time_week_end_2 {*this}
+        , m_sensor_device_communication {*this}
+        , m_request_delay {request_delay}
+        , m_response_timeout {response_timeout}
+        , m_max_retries {max_retries}
     {
     }
 
@@ -334,6 +335,7 @@ namespace esphome::luxtronik_v1
         ESP_LOGCONFIG(TAG, "  Max. number of retries: %u", m_max_retries);
 
         LOG_TEMPERATURE_SENSOR("Flow Temperture Sensor", m_sensor_flow_temperature);
+        LOG_TEMPERATURE_SENSOR("Flow 2 Temperture Sensor", m_sensor_flow_2_temperature);
         LOG_TEMPERATURE_SENSOR("Return Temperture Sensor", m_sensor_return_temperature);
         LOG_TEMPERATURE_SENSOR("Return Set-Temperture Sensor", m_sensor_return_set_temperature);
         LOG_TEMPERATURE_SENSOR("Hot Gas Temperture Sensor", m_sensor_hot_gas_temperature);
@@ -345,6 +347,9 @@ namespace esphome::luxtronik_v1
         LOG_TEMPERATURE_SENSOR("Mixed Circuit 1 Temperture Sensor", m_sensor_mixed_circuit_1_temperature);
         LOG_TEMPERATURE_SENSOR("Mixed Circuit 1 Set-Temperture Sensor", m_sensor_mixed_circuit_1_set_temperature);
         LOG_TEMPERATURE_SENSOR("Remote Adjuster Temperture Sensor", m_sensor_remote_adjuster_temperature);
+        LOG_TEMPERATURE_SENSOR("Solar Collector Temperture Sensor", m_sensor_solar_collector_temperature);
+        LOG_TEMPERATURE_SENSOR("Solar Storage Temperture Sensor", m_sensor_solar_storage_temperature);
+        LOG_TEMPERATURE_SENSOR("External Source Temperture Sensor", m_sensor_external_source_temperature);
 
         LOG_NUMERIC_SENSOR("Impulses Compressor 1 Sensor", m_sensor_impulses_compressor_1);
         LOG_NUMERIC_SENSOR("Impulses Compressor 2 Sensor", m_sensor_impulses_compressor_2);
@@ -355,16 +360,21 @@ namespace esphome::luxtronik_v1
         LOG_BOOL_SENSOR("High Pressure State Sensor", m_sensor_high_pressure_state);
         LOG_BOOL_SENSOR("Engine Protection Sensor", m_sensor_engine_protection);
         LOG_BOOL_SENSOR("External Power Sensor", m_sensor_external_power);
+        LOG_BOOL_SENSOR("Swimming Pool Thermostat Sensor", m_sensor_swimming_pool_thermostat);
         LOG_BOOL_SENSOR("Defrost Valve Sensor", m_sensor_defrost_valve);
         LOG_BOOL_SENSOR("Hot Water Pump Sensor", m_sensor_hot_water_pump);
         LOG_BOOL_SENSOR("Heating Pump Sensor", m_sensor_heating_pump);
+        LOG_BOOL_SENSOR("Solar Pump Sensor", m_sensor_solar_pump);
+        LOG_BOOL_SENSOR("Swimming Pool Pump Sensor", m_sensor_swimming_pool_pump);
         LOG_BOOL_SENSOR("Floor Heating Pump Sensor", m_sensor_floor_heating_pump);
+        LOG_BOOL_SENSOR("Floor Heating Pump 2 Sensor", m_sensor_floor_heating_pump_2);
         LOG_BOOL_SENSOR("Ventilation/Pump Sensor", m_sensor_ventilation_pump);
         LOG_BOOL_SENSOR("Housing Ventilation Sensor", m_sensor_housing_ventilation);
         LOG_BOOL_SENSOR("Compressor 1 Sensor", m_sensor_compressor_1);
         LOG_BOOL_SENSOR("Compressor 2 Sensor", m_sensor_compressor_2);
         LOG_BOOL_SENSOR("Extra Pump Sensor", m_sensor_extra_pump);
         LOG_BOOL_SENSOR("Secondary Heater 1 Sensor", m_sensor_secondary_heater_1);
+        LOG_BOOL_SENSOR("Secondary Heater 3 Sensor", m_sensor_secondary_heater_3);
         LOG_BOOL_SENSOR("Secondary Heater 2 Failure Sensor", m_sensor_secondary_heater_2_failure);
         LOG_BOOL_SENSOR("Device Communication Sensor", m_sensor_device_communication);
 
@@ -373,6 +383,7 @@ namespace esphome::luxtronik_v1
         LOG_STRING_SENSOR("Bivalence Level Sensor", m_sensor_bivalence_level);
         LOG_STRING_SENSOR("Operational State Sensor", m_sensor_operational_state);
         LOG_STRING_SENSOR("Mixer 1 Sensor", m_sensor_mixer_1_state);
+        LOG_STRING_SENSOR("Mixer 2 Sensor", m_sensor_mixer_2_state);
 
         LOG_TEMPERATURE_SENSOR("Heating Curve HC Return Offset Sensor", m_sensor_heating_curve_hc_return_offset);
         LOG_TEMPERATURE_SENSOR("Heating Curve HC Endpoint Sensor", m_sensor_heating_curve_hc_endpoint);
@@ -561,6 +572,18 @@ namespace esphome::luxtronik_v1
         else if (starts_with(response, TYPE_OUTPUTS))
         {
             parse_outputs(response);
+        }
+        else if (starts_with(response, TYPE_COMFORT_TEMPERATURES))
+        {
+            parse_comfort_temperatures(response);
+        }
+        else if (starts_with(response, TYPE_COMFORT_INPUTS))
+        {
+            parse_comfort_inputs(response);
+        }
+        else if (starts_with(response, TYPE_COMFORT_OUTPUTS))
+        {
+            parse_comfort_outputs(response);
         }
         else if (starts_with(response, TYPE_OPERATING_HOURS))
         {
@@ -837,6 +860,91 @@ namespace esphome::luxtronik_v1
         start = end + 1;
         end = response.find(DELIMITER, start);
         m_sensor_secondary_heater_2_failure.set_state(response, start, end);
+
+        next_dataset();
+    }
+
+    void Luxtronik::parse_comfort_temperatures(const std::string& response)
+    {
+        accept_response();
+
+        size_t start = INDEX_RESPONSE_START;
+        size_t end = response.find(DELIMITER, start);
+        // skip number of elements
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_flow_2_temperature.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_solar_collector_temperature.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_solar_storage_temperature.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_external_source_temperature.set_state(response, start, end);
+
+        next_dataset();
+    }
+
+    void Luxtronik::parse_comfort_inputs(const std::string& response)
+    {
+        accept_response();
+
+        size_t start = INDEX_RESPONSE_START;
+        size_t end = response.find(DELIMITER, start);
+        // skip number of elements
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_swimming_pool_thermostat.set_state(response, start, end);
+
+        next_dataset();
+    }
+
+    void Luxtronik::parse_comfort_outputs(const std::string& response)
+    {
+        accept_response();
+
+        size_t start = INDEX_RESPONSE_START;
+        size_t end = response.find(DELIMITER, start);
+        // skip number of elements
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_secondary_heater_3.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_floor_heating_pump_2.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_solar_pump.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        m_sensor_swimming_pool_pump.set_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        bool mixerOpen = get_binary_state(response, start, end);
+
+        start = end + 1;
+        end = response.find(DELIMITER, start);
+        bool mixerClose = get_binary_state(response, start, end);
+
+        // merge the two separate states (Mischer 2 fährt auf, Mischer 2 fährt zu) into one sensor
+        m_sensor_mixer_2_state.set_state(
+                mixerOpen
+                    ? "opening"
+                    : mixerClose
+                        ? "closing"
+                        : "idle");
 
         next_dataset();
     }

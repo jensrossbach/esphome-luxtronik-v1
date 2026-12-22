@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Jens-Uwe Rossbach
+ * Copyright (c) 2025-2026 Jens-Uwe Rossbach
  *
  * This code is licensed under the MIT License.
  *
@@ -32,12 +32,7 @@ namespace esphome::luxtronik_v1
     class SimpleQueue
     {
     public:
-        SimpleQueue()
-            : m_head(nullptr)
-            , m_tail(nullptr)
-            , m_size(0)
-        {
-        }
+        SimpleQueue() = default;
 
         ~SimpleQueue()
         {
@@ -156,8 +151,8 @@ namespace esphome::luxtronik_v1
             ListNode* m_next;
         };
 
-        ListNode* m_head;
-        ListNode* m_tail;
-        size_t m_size;
+        ListNode* m_head {nullptr};
+        ListNode* m_tail {nullptr};
+        size_t m_size {0};
     };
 }  // namespace esphome::luxtronik_v1

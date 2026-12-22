@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025 Jens-Uwe Rossbach
+ * Copyright (c) 2024-2026 Jens-Uwe Rossbach
  *
  * This code is licensed under the MIT License.
  *
@@ -36,13 +36,7 @@ namespace esphome::luxtronik_v1
     public:
         using Callback = std::function<void()>;
 
-        SimpleTimer()
-            : m_running(false)
-            , m_start_time()
-            , m_duration()
-            , m_callback()
-        {
-        }
+        SimpleTimer() = default;
 
         template<class R, class P>
         void schedule(const std::chrono::duration<R, P>& duration, Callback&& cb)
@@ -85,9 +79,9 @@ namespace esphome::luxtronik_v1
         }
 
     private:
-        bool m_running;
-        std::chrono::time_point<std::chrono::steady_clock> m_start_time;
-        std::chrono::milliseconds m_duration;
-        Callback m_callback;
+        bool m_running {false};
+        std::chrono::time_point<std::chrono::steady_clock> m_start_time {};
+        std::chrono::milliseconds m_duration {};
+        Callback m_callback {};
     };
 }  // namespace esphome::luxtronik_v1

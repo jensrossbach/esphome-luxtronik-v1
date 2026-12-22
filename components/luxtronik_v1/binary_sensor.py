@@ -1,4 +1,4 @@
-# Copyright (c) 2024 Jens-Uwe Rossbach
+# Copyright (c) 2024-2026 Jens-Uwe Rossbach
 #
 # This code is licensed under the MIT License.
 #
@@ -46,16 +46,21 @@ CONF_LOW_PRESSURE_STATE         = "low_pressure_state"
 CONF_HIGH_PRESSURE_STATE        = "high_pressure_state"
 CONF_ENGINE_PROTECTION          = "engine_protection"
 CONF_EXTERNAL_POWER             = "external_power"
+CONF_SWIMMING_POOL_THERMOSTAT   = "swimming_pool_thermostat"
 CONF_DEFROST_VALVE              = "defrost_valve"
 CONF_HOT_WATER_PUMP             = "hot_water_pump"
 CONF_HEATING_PUMP               = "heating_pump"
+CONF_SOLAR_PUMP                 = "solar_pump"
+CONF_SWIMMING_POOL_PUMP         = "swimming_pool_pump"
 CONF_FLOOR_HEATING_PUMP         = "floor_heating_pump"
+CONF_FLOOR_HEATING_PUMP_2       = "floor_heating_pump_2"
 CONF_VENTILATION_HOUSING        = "housing_ventilation"
 CONF_VENTILATION_PUMP           = "ventilation_pump"
 CONF_COMPRESSOR_1               = "compressor_1"
 CONF_COMPRESSOR_2               = "compressor_2"
 CONF_EXTRA_PUMP                 = "extra_pump"
 CONF_SECONDARY_HEATER_1         = "secondary_heater_1"
+CONF_SECONDARY_HEATER_3         = "secondary_heater_3"
 CONF_SECONDARY_HEATER_2_FAILURE = "secondary_heater_2_failure"
 CONF_DEVICE_COMMUNICATION       = "device_communication"
 
@@ -80,6 +85,9 @@ CONFIG_SCHEMA = cv.Schema(
     cv.Optional(CONF_EXTERNAL_POWER): binary_sensor.binary_sensor_schema(
         icon = "mdi:transmission-tower"
     ),
+    cv.Optional(CONF_SWIMMING_POOL_THERMOSTAT): binary_sensor.binary_sensor_schema(
+        icon = "mdi:thermostat"
+    ),
     cv.Optional(CONF_DEFROST_VALVE): binary_sensor.binary_sensor_schema(
         icon = "mdi:pipe-valve"
     ),
@@ -91,7 +99,19 @@ CONFIG_SCHEMA = cv.Schema(
         device_class = DEVICE_CLASS_RUNNING,
         icon = "mdi:pump"
     ),
+    cv.Optional(CONF_SOLAR_PUMP): binary_sensor.binary_sensor_schema(
+        device_class = DEVICE_CLASS_RUNNING,
+        icon = "mdi:pump"
+    ),
+    cv.Optional(CONF_SWIMMING_POOL_PUMP): binary_sensor.binary_sensor_schema(
+        device_class = DEVICE_CLASS_RUNNING,
+        icon = "mdi:pump"
+    ),
     cv.Optional(CONF_FLOOR_HEATING_PUMP): binary_sensor.binary_sensor_schema(
+        device_class = DEVICE_CLASS_RUNNING,
+        icon = "mdi:pump"
+    ),
+    cv.Optional(CONF_FLOOR_HEATING_PUMP_2): binary_sensor.binary_sensor_schema(
         device_class = DEVICE_CLASS_RUNNING,
         icon = "mdi:pump"
     ),
@@ -116,6 +136,10 @@ CONFIG_SCHEMA = cv.Schema(
         icon = "mdi:pump"
     ),
     cv.Optional(CONF_SECONDARY_HEATER_1): binary_sensor.binary_sensor_schema(
+        device_class = DEVICE_CLASS_RUNNING,
+        icon = "mdi:heating-coil"
+    ),
+    cv.Optional(CONF_SECONDARY_HEATER_3): binary_sensor.binary_sensor_schema(
         device_class = DEVICE_CLASS_RUNNING,
         icon = "mdi:heating-coil"
     ),

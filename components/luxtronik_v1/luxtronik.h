@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025 Jens-Uwe Rossbach
+ * Copyright (c) 2024-2026 Jens-Uwe Rossbach
  *
  * This code is licensed under the MIT License.
  *
@@ -122,6 +122,7 @@ namespace esphome::luxtronik_v1
 
 #ifdef USE_SENSOR
         void set_sensor_flow_temperature(sensor::Sensor* sensor)                 { m_sensor_flow_temperature.set_sensor(sensor);                 }
+        void set_sensor_flow_2_temperature(sensor::Sensor* sensor)               { m_sensor_flow_2_temperature.set_sensor(sensor);               }
         void set_sensor_return_temperature(sensor::Sensor* sensor)               { m_sensor_return_temperature.set_sensor(sensor);               }
         void set_sensor_return_set_temperature(sensor::Sensor* sensor)           { m_sensor_return_set_temperature.set_sensor(sensor);           }
         void set_sensor_hot_gas_temperature(sensor::Sensor* sensor)              { m_sensor_hot_gas_temperature.set_sensor(sensor);              }
@@ -133,6 +134,9 @@ namespace esphome::luxtronik_v1
         void set_sensor_mixed_circuit_1_temperature(sensor::Sensor* sensor)      { m_sensor_mixed_circuit_1_temperature.set_sensor(sensor);      }
         void set_sensor_mixed_circuit_1_set_temperature(sensor::Sensor* sensor)  { m_sensor_mixed_circuit_1_set_temperature.set_sensor(sensor);  }
         void set_sensor_remote_adjuster_temperature(sensor::Sensor* sensor)      { m_sensor_remote_adjuster_temperature.set_sensor(sensor);      }
+        void set_sensor_solar_collector_temperature(sensor::Sensor* sensor)      { m_sensor_solar_collector_temperature.set_sensor(sensor);      }
+        void set_sensor_solar_storage_temperature(sensor::Sensor* sensor)        { m_sensor_solar_storage_temperature.set_sensor(sensor);        }
+        void set_sensor_external_source_temperature(sensor::Sensor* sensor)      { m_sensor_external_source_temperature.set_sensor(sensor);      }
         void set_sensor_heating_curve_hc_return_offset(sensor::Sensor* sensor)   { m_sensor_heating_curve_hc_return_offset.set_sensor(sensor);   }
         void set_sensor_heating_curve_hc_endpoint(sensor::Sensor* sensor)        { m_sensor_heating_curve_hc_endpoint.set_sensor(sensor);        }
         void set_sensor_heating_curve_hc_parallel_shift(sensor::Sensor* sensor)  { m_sensor_heating_curve_hc_parallel_shift.set_sensor(sensor);  }
@@ -151,22 +155,28 @@ namespace esphome::luxtronik_v1
         void set_sensor_high_pressure_state(binary_sensor::BinarySensor* sensor)        { m_sensor_high_pressure_state.set_sensor(sensor);        }
         void set_sensor_engine_protection(binary_sensor::BinarySensor* sensor)          { m_sensor_engine_protection.set_sensor(sensor);          }
         void set_sensor_low_pressure_state(binary_sensor::BinarySensor* sensor)         { m_sensor_low_pressure_state.set_sensor(sensor);         }
+        void set_sensor_swimming_pool_thermostat(binary_sensor::BinarySensor* sensor)   { m_sensor_swimming_pool_thermostat.set_sensor(sensor);   }
         void set_sensor_external_power(binary_sensor::BinarySensor* sensor)             { m_sensor_external_power.set_sensor(sensor);             }
         void set_sensor_defrost_valve(binary_sensor::BinarySensor* sensor)              { m_sensor_defrost_valve.set_sensor(sensor);              }
         void set_sensor_hot_water_pump(binary_sensor::BinarySensor* sensor)             { m_sensor_hot_water_pump.set_sensor(sensor);             }
         void set_sensor_floor_heating_pump(binary_sensor::BinarySensor* sensor)         { m_sensor_floor_heating_pump.set_sensor(sensor);         }
+        void set_sensor_floor_heating_pump_2(binary_sensor::BinarySensor* sensor)       { m_sensor_floor_heating_pump_2.set_sensor(sensor);       }
         void set_sensor_heating_pump(binary_sensor::BinarySensor* sensor)               { m_sensor_heating_pump.set_sensor(sensor);               }
+        void set_sensor_swimming_pool_pump(binary_sensor::BinarySensor* sensor)         { m_sensor_swimming_pool_pump.set_sensor(sensor);         }
+        void set_sensor_solar_pump(binary_sensor::BinarySensor* sensor)                 { m_sensor_solar_pump.set_sensor(sensor);                 }
         void set_sensor_housing_ventilation(binary_sensor::BinarySensor* sensor)        { m_sensor_housing_ventilation.set_sensor(sensor);        }
         void set_sensor_ventilation_pump(binary_sensor::BinarySensor* sensor)           { m_sensor_ventilation_pump.set_sensor(sensor);           }
         void set_sensor_compressor_1(binary_sensor::BinarySensor* sensor)               { m_sensor_compressor_1.set_sensor(sensor);               }
         void set_sensor_compressor_2(binary_sensor::BinarySensor* sensor)               { m_sensor_compressor_2.set_sensor(sensor);               }
         void set_sensor_extra_pump(binary_sensor::BinarySensor* sensor)                 { m_sensor_extra_pump.set_sensor(sensor);                 }
         void set_sensor_secondary_heater_1(binary_sensor::BinarySensor* sensor)         { m_sensor_secondary_heater_1.set_sensor(sensor);         }
+        void set_sensor_secondary_heater_3(binary_sensor::BinarySensor* sensor)         { m_sensor_secondary_heater_3.set_sensor(sensor);         }
         void set_sensor_secondary_heater_2_failure(binary_sensor::BinarySensor* sensor) { m_sensor_secondary_heater_2_failure.set_sensor(sensor); }
         void set_sensor_device_communication(binary_sensor::BinarySensor* sensor)       { m_sensor_device_communication.set_sensor(sensor);       }
 #endif
 #ifdef USE_TEXT_SENSOR
         void set_sensor_mixer_1_state(text_sensor::TextSensor* sensor)                       { m_sensor_mixer_1_state.set_sensor(sensor);                       }
+        void set_sensor_mixer_2_state(text_sensor::TextSensor* sensor)                       { m_sensor_mixer_2_state.set_sensor(sensor);                       }
         void set_sensor_device_type(text_sensor::TextSensor* sensor)                         { m_sensor_device_type.set_sensor(sensor);                         }
         void set_sensor_firmware_version(text_sensor::TextSensor* sensor)                    { m_sensor_firmware_version.set_sensor(sensor);                    }
         void set_sensor_bivalence_level(text_sensor::TextSensor* sensor)                     { m_sensor_bivalence_level.set_sensor(sensor);                     }
@@ -220,6 +230,9 @@ namespace esphome::luxtronik_v1
         void parse_temperatures(const std::string& response);
         void parse_inputs(const std::string& response);
         void parse_outputs(const std::string& response);
+        void parse_comfort_temperatures(const std::string& response);
+        void parse_comfort_inputs(const std::string& response);
+        void parse_comfort_outputs(const std::string& response);
         void parse_operating_hours(const std::string& response);
         void parse_errors(const std::string& response);
         void parse_deactivations(const std::string& response);
@@ -248,6 +261,7 @@ namespace esphome::luxtronik_v1
 
         // temperatures
         TemperatureSensor m_sensor_flow_temperature;                 // 1100:2  - Ist-Temperatur Vorlauf Heizkreis
+        TemperatureSensor m_sensor_flow_2_temperature;               // 6100:2  - Ist-Temperatur Vorlauf Heizkreis 2
         TemperatureSensor m_sensor_return_temperature;               // 1100:3  - Ist-Temperatur Rücklauf Heizkreis
         TemperatureSensor m_sensor_return_set_temperature;           // 1100:4  - Soll-Temperatur Rücklauf Heizkreis
         TemperatureSensor m_sensor_hot_gas_temperature;              // 1100:5  - Temperatur Heißgas
@@ -259,6 +273,9 @@ namespace esphome::luxtronik_v1
         TemperatureSensor m_sensor_mixed_circuit_1_temperature;      // 1100:11 - Ist-Temperatur Vorlauf Mischkreis 1
         TemperatureSensor m_sensor_mixed_circuit_1_set_temperature;  // 1100:12 - Soll-Temperatur Vorlauf Mischkreis 1
         TemperatureSensor m_sensor_remote_adjuster_temperature;      // 1100:13 - Temperatur Raumfernversteller
+        TemperatureSensor m_sensor_solar_collector_temperature;      // 6100:3  - Temperatur Solarkollektor
+        TemperatureSensor m_sensor_solar_storage_temperature;        // 6100:4  - Temperatur Solarspeicher
+        TemperatureSensor m_sensor_external_source_temperature;      // 6100:5  - Temperatur externe Energiequelle
 
         // inputs
         BoolSensor m_sensor_defrost_brine_flow;          // 1200:2 - Abtau, Soledruck, Durchfluss
@@ -267,19 +284,25 @@ namespace esphome::luxtronik_v1
         BoolSensor m_sensor_engine_protection;           // 1200:5 - Motorschutz
         BoolSensor m_sensor_low_pressure_state;          // 1200:6 - Niederdruckpressostat
         BoolSensor m_sensor_external_power;              // 1200:7 - Fremdstromanode
+        BoolSensor m_sensor_swimming_pool_thermostat;    // 6200:2 - Schwimmbadthermostat
 
         // outputs
         BoolSensor   m_sensor_defrost_valve;               // 1300:2   - Abtauventil
         BoolSensor   m_sensor_hot_water_pump;              // 1300:3   - Brauchwarmwasserumwälzpumpe
         BoolSensor   m_sensor_floor_heating_pump;          // 1300:4   - Fußbodenheizungsumwälzpumpe
+        BoolSensor   m_sensor_floor_heating_pump_2;        // 6300:3   - Fußbodenheizungsumwälzpumpe 2
         BoolSensor   m_sensor_heating_pump;                // 1300:5   - Heizungsumwälzpumpe
+        BoolSensor   m_sensor_solar_pump;                  // 6300:4   - Solarladepumpe
+        BoolSensor   m_sensor_swimming_pool_pump;          // 6300:5   - Schwimmbadumwälzpumpe
         StringSensor m_sensor_mixer_1_state;               // 1300:6,7 - Mischer 1 fährt auf, Mischer 1 fährt zu
+        StringSensor m_sensor_mixer_2_state;               // 6300:6,7 - Mischer 2 fährt auf, Mischer 2 fährt zu
         BoolSensor   m_sensor_housing_ventilation;         // 1300:8   - Ventilation Wärmepumpengehäuse
         BoolSensor   m_sensor_ventilation_pump;            // 1300:9   - Ventilator, Brunnen- oder Soleumwälzpumpe
         BoolSensor   m_sensor_compressor_1;                // 1300:10  - Verdichter 1 in Wärmepumpe
         BoolSensor   m_sensor_compressor_2;                // 1300:11  - Verdichter 2 in Wärmepumpe
         BoolSensor   m_sensor_extra_pump;                  // 1300:12  - Zusatzumwälzpumpe - Zirkulationspumpe
         BoolSensor   m_sensor_secondary_heater_1;          // 1300:13  - Zweiter Wärmeerzeuger 1
+        BoolSensor   m_sensor_secondary_heater_3;          // 6300:2   - Zweiter Wärmeerzeuger 3
         BoolSensor   m_sensor_secondary_heater_2_failure;  // 1300:14  - Zweiter Wärmeerzeuger 2 - Sammelstörung
 
         // information
@@ -353,17 +376,17 @@ namespace esphome::luxtronik_v1
         uint16_t m_max_retries;
 
         // helpers
-        char m_response_buffer[255];
-        size_t m_cursor;
-        bool m_lost_response;
-        bool m_response_ready;
-        bool m_slot_block;
-        uint8_t m_config_response_state;
-        uint16_t m_retry_count;
-        std::string m_store_config_ack;
-        std::vector<const char*> m_dataset_list;
-        SimpleQueue<TaskHandler::Task> m_task_queue;
-        SimpleQueue<std::string> m_request_queue;
-        SimpleTimer m_timer;
+        char m_response_buffer[255] {};
+        size_t m_cursor {0};
+        bool m_lost_response {false};
+        bool m_response_ready {false};
+        bool m_slot_block {false};
+        uint8_t m_config_response_state {0};
+        uint16_t m_retry_count {0};
+        std::string m_store_config_ack {};
+        std::vector<const char*> m_dataset_list {};
+        SimpleQueue<TaskHandler::Task> m_task_queue {};
+        SimpleQueue<std::string> m_request_queue {};
+        SimpleTimer m_timer {};
     };
 }  // namespace esphome::luxtronik_v1
