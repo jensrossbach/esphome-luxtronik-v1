@@ -1,0 +1,25 @@
+html[data-theme="dark"] .highlight .c1
+{
+    color: #A0A0A0;
+}
+
+html[data-theme="dark"] .highlight .cm
+{
+    color: #A0A0A0;
+}
+
+.bd-main .bd-content .bd-article-container
+{
+    max-width: 100%;
+}
+
+.bd-page-width
+{
+    max-width: 100em;
+}
+
+p.rubric
+{
+    border-bottom: none;
+    margin-bottom: 0.75rem;
+}

@@ -1,0 +1,2483 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024-2026, Jens-Uwe Rossbach
+# This file is distributed under the same license as the ESPHome Luxtronik
+# V1 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ESPHome Luxtronik V1 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-30 15:06+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/documentation/firmware_setup.rst:3
+msgid "Firmware-Konfiguration"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:5
+msgid ""
+"Um eine ESPHome-Firmware zu erstellen, muss eine YAML-basierte "
+"Konfigurationsdatei erstellt werden. Du kannst die in diesem Repository "
+"bereitgestellte `Beispielkonfigurationsdatei "
+"<https://github.com/jensrossbach/esphome-"
+"luxtronik-v1/blob/main/example_config/luxtronik_lwc.yaml>`_ als "
+"Ausgangspunkt verwenden und sie an deine Bedürfnisse anpassen."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:7
+msgid "Prinzipiell gibt es zwei Möglichkeiten, die ESPHome-Firmware zu bauen:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:9
+msgid ""
+"`Über Home Assistant mit dem ESPHome Device Compiler Add-on "
+"<https://www.esphome.io/guides/getting_started_hassio>`_"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:10
+msgid ""
+"`Über die Kommandozeile mit dem ESPHome Python-Paket "
+"<https://www.esphome.io/guides/getting_started_command_line>`_"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:12
+msgid ""
+"Für welche Methode du dich entscheiden solltest, hängt davon ab, wie "
+"vertraut du mit ESPHome bist und ob du lieber mit einer grafischen "
+"Benutzeroberfläche oder mit der Kommandozeile arbeitest. Außerdem könnte "
+"die Leistungsfähigkeit des Hosts, auf dem du die Firmware baust, eine "
+"Rolle spielen, um den Vorgang zu beschleunigen."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:16
+msgid ""
+"Es ist **nicht** nötig, dieses Repository zu kopieren (\"forken\") und "
+"die Anpassungen an der Beispielkonfiguration im kopierten Repository "
+"vorzunehmen. Stattdessen reicht es aus, die Beispielkonfiguration lokal "
+"zu speichern und anzupassen oder die angepasste Konfiguration auf deinem "
+"Home Assistant Host abzulegen (sollte die Erstellung der ESPHome-Firmware"
+" mithilfe des ESPHome Device Compiler Add-ons erwünscht sein)."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:18
+msgid ""
+"Die folgenden Abschnitte beschreiben die wichtigsten Komponenten, die in "
+"der Firmware-Konfigurationsdatei enthalten sind."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:23
+msgid "Luxtronik-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:25
+msgid ""
+"Die Luxtronik-Komponente (``luxtronik_v1``) ist das Fundament der "
+"Luxtronik-Plattform und muss hinzugefügt werden, um die Luxtronik-"
+"Sensoren, -Aktoren und -Aktionen zu verwenden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:27
+msgid ""
+"Da es sich um eine benutzerdefinierte Komponente handelt, die nicht Teil "
+"von ESPHome ist, muss sie explizit importiert werden. Am einfachsten ist "
+"es, die Komponente direkt aus diesem Repository zu laden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:30
+#: ../../source/documentation/firmware_setup.rst:99
+#: ../../source/documentation/firmware_setup.rst:139
+#: ../../source/documentation/firmware_setup.rst:159
+#: ../../source/documentation/firmware_setup.rst:174
+#: ../../source/documentation/firmware_setup.rst:198
+#: ../../source/documentation/firmware_setup.rst:268
+#: ../../source/documentation/firmware_setup.rst:336
+#: ../../source/documentation/firmware_setup.rst:552
+#: ../../source/documentation/firmware_setup.rst:657
+#: ../../source/documentation/firmware_setup.rst:711
+#: ../../source/documentation/firmware_setup.rst:769
+#: ../../source/documentation/firmware_setup.rst:791
+msgid "Beispiel"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:39
+msgid ""
+"Im obigen Beispiel wird der neueste Stand der Komponente aus dem ``main``"
+" Branch des Repositories geladen. Ich empfehle aber, mittels "
+"Versionsnummer auf einen freigegebenen Stand zu verweisen, um mehr "
+"Kontrolle darüber zu haben, welcher Software-Stand verwendet wird und um "
+"besser auf \"breaking changes\" reagieren zu können. Siehe "
+"Beispielkonfiguration, wie das gemacht werden kann."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:42
+msgid "Die folgenden allgemeinen Einstellungen können konfiguriert werden:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:47
+msgid "Option"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:48
+#: ../../source/documentation/firmware_setup.rst:612
+#: ../../source/documentation/firmware_setup.rst:684
+#: ../../source/documentation/firmware_setup.rst:742
+#: ../../source/documentation/firmware_setup.rst:827
+#: ../../source/documentation/firmware_setup.rst:855
+#: ../../source/documentation/firmware_setup.rst:906
+#: ../../source/documentation/firmware_setup.rst:957
+#: ../../source/documentation/firmware_setup.rst:1002
+#: ../../source/documentation/firmware_setup.rst:1080
+msgid "Typ"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:49
+#: ../../source/documentation/firmware_setup.rst:613
+#: ../../source/documentation/firmware_setup.rst:685
+#: ../../source/documentation/firmware_setup.rst:743
+#: ../../source/documentation/firmware_setup.rst:829
+#: ../../source/documentation/firmware_setup.rst:857
+#: ../../source/documentation/firmware_setup.rst:908
+#: ../../source/documentation/firmware_setup.rst:960
+#: ../../source/documentation/firmware_setup.rst:1004
+#: ../../source/documentation/firmware_setup.rst:1083
+msgid "Benötigt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:50
+#: ../../source/documentation/firmware_setup.rst:614
+#: ../../source/documentation/firmware_setup.rst:686
+#: ../../source/documentation/firmware_setup.rst:744
+#: ../../source/documentation/firmware_setup.rst:828
+#: ../../source/documentation/firmware_setup.rst:856
+#: ../../source/documentation/firmware_setup.rst:907
+#: ../../source/documentation/firmware_setup.rst:959
+#: ../../source/documentation/firmware_setup.rst:1003
+#: ../../source/documentation/firmware_setup.rst:1082
+msgid "Bereich"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:51
+#: ../../source/documentation/firmware_setup.rst:615
+#: ../../source/documentation/firmware_setup.rst:687
+#: ../../source/documentation/firmware_setup.rst:745
+msgid "Standard"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:52
+#: ../../source/documentation/firmware_setup.rst:216
+#: ../../source/documentation/firmware_setup.rst:288
+#: ../../source/documentation/firmware_setup.rst:328
+#: ../../source/documentation/firmware_setup.rst:360
+#: ../../source/documentation/firmware_setup.rst:450
+#: ../../source/documentation/firmware_setup.rst:486
+#: ../../source/documentation/firmware_setup.rst:498
+#: ../../source/documentation/firmware_setup.rst:516
+#: ../../source/documentation/firmware_setup.rst:542
+#: ../../source/documentation/firmware_setup.rst:616
+#: ../../source/documentation/firmware_setup.rst:688
+#: ../../source/documentation/firmware_setup.rst:746
+#: ../../source/documentation/firmware_setup.rst:830
+#: ../../source/documentation/firmware_setup.rst:858
+#: ../../source/documentation/firmware_setup.rst:873
+#: ../../source/documentation/firmware_setup.rst:909
+#: ../../source/documentation/firmware_setup.rst:924
+#: ../../source/documentation/firmware_setup.rst:961
+#: ../../source/documentation/firmware_setup.rst:1005
+#: ../../source/documentation/firmware_setup.rst:1084
+msgid "Beschreibung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:53
+#: ../../source/documentation/firmware_setup.rst:831
+#: ../../source/documentation/firmware_setup.rst:859
+#: ../../source/documentation/firmware_setup.rst:910
+#: ../../source/documentation/firmware_setup.rst:962
+#: ../../source/documentation/firmware_setup.rst:1006
+#: ../../source/documentation/firmware_setup.rst:1085
+msgid "``id``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:54
+#: ../../source/documentation/firmware_setup.rst:60
+#: ../../source/documentation/firmware_setup.rst:642
+#: ../../source/documentation/firmware_setup.rst:648
+#: ../../source/documentation/firmware_setup.rst:702
+#: ../../source/documentation/firmware_setup.rst:754
+#: ../../source/documentation/firmware_setup.rst:760
+#: ../../source/documentation/firmware_setup.rst:832
+#: ../../source/documentation/firmware_setup.rst:860
+#: ../../source/documentation/firmware_setup.rst:911
+#: ../../source/documentation/firmware_setup.rst:963
+#: ../../source/documentation/firmware_setup.rst:1007
+#: ../../source/documentation/firmware_setup.rst:1086
+msgid "`ID <https://www.esphome.io/guides/configuration-types#config-id>`_"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:55
+#: ../../source/documentation/firmware_setup.rst:67
+#: ../../source/documentation/firmware_setup.rst:73
+#: ../../source/documentation/firmware_setup.rst:79
+#: ../../source/documentation/firmware_setup.rst:85
+#: ../../source/documentation/firmware_setup.rst:91
+#: ../../source/documentation/firmware_setup.rst:637
+#: ../../source/documentation/firmware_setup.rst:643
+#: ../../source/documentation/firmware_setup.rst:649
+#: ../../source/documentation/firmware_setup.rst:697
+#: ../../source/documentation/firmware_setup.rst:703
+#: ../../source/documentation/firmware_setup.rst:749
+#: ../../source/documentation/firmware_setup.rst:755
+#: ../../source/documentation/firmware_setup.rst:761
+#: ../../source/documentation/firmware_setup.rst:1095
+#: ../../source/documentation/firmware_setup.rst:1101
+#: ../../source/documentation/firmware_setup.rst:1107
+#: ../../source/documentation/firmware_setup.rst:1113
+#: ../../source/documentation/firmware_setup.rst:1119
+#: ../../source/documentation/firmware_setup.rst:1125
+#: ../../source/documentation/firmware_setup.rst:1131
+#: ../../source/documentation/firmware_setup.rst:1137
+#: ../../source/documentation/firmware_setup.rst:1143
+msgid "nein"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:56
+#: ../../source/documentation/firmware_setup.rst:57
+#: ../../source/documentation/firmware_setup.rst:62
+#: ../../source/documentation/firmware_setup.rst:63
+#: ../../source/documentation/firmware_setup.rst:260
+#: ../../source/documentation/firmware_setup.rst:262
+#: ../../source/documentation/firmware_setup.rst:290
+#: ../../source/documentation/firmware_setup.rst:300
+#: ../../source/documentation/firmware_setup.rst:302
+#: ../../source/documentation/firmware_setup.rst:362
+#: ../../source/documentation/firmware_setup.rst:364
+#: ../../source/documentation/firmware_setup.rst:366
+#: ../../source/documentation/firmware_setup.rst:368
+#: ../../source/documentation/firmware_setup.rst:370
+#: ../../source/documentation/firmware_setup.rst:372
+#: ../../source/documentation/firmware_setup.rst:374
+#: ../../source/documentation/firmware_setup.rst:376
+#: ../../source/documentation/firmware_setup.rst:378
+#: ../../source/documentation/firmware_setup.rst:380
+#: ../../source/documentation/firmware_setup.rst:382
+#: ../../source/documentation/firmware_setup.rst:384
+#: ../../source/documentation/firmware_setup.rst:386
+#: ../../source/documentation/firmware_setup.rst:388
+#: ../../source/documentation/firmware_setup.rst:390
+#: ../../source/documentation/firmware_setup.rst:394
+#: ../../source/documentation/firmware_setup.rst:398
+#: ../../source/documentation/firmware_setup.rst:402
+#: ../../source/documentation/firmware_setup.rst:406
+#: ../../source/documentation/firmware_setup.rst:410
+#: ../../source/documentation/firmware_setup.rst:414
+#: ../../source/documentation/firmware_setup.rst:418
+#: ../../source/documentation/firmware_setup.rst:422
+#: ../../source/documentation/firmware_setup.rst:426
+#: ../../source/documentation/firmware_setup.rst:430
+#: ../../source/documentation/firmware_setup.rst:432
+#: ../../source/documentation/firmware_setup.rst:434
+#: ../../source/documentation/firmware_setup.rst:436
+#: ../../source/documentation/firmware_setup.rst:621
+#: ../../source/documentation/firmware_setup.rst:627
+#: ../../source/documentation/firmware_setup.rst:638
+#: ../../source/documentation/firmware_setup.rst:639
+#: ../../source/documentation/firmware_setup.rst:644
+#: ../../source/documentation/firmware_setup.rst:645
+#: ../../source/documentation/firmware_setup.rst:650
+#: ../../source/documentation/firmware_setup.rst:651
+#: ../../source/documentation/firmware_setup.rst:692
+#: ../../source/documentation/firmware_setup.rst:693
+#: ../../source/documentation/firmware_setup.rst:698
+#: ../../source/documentation/firmware_setup.rst:699
+#: ../../source/documentation/firmware_setup.rst:704
+#: ../../source/documentation/firmware_setup.rst:705
+#: ../../source/documentation/firmware_setup.rst:750
+#: ../../source/documentation/firmware_setup.rst:751
+#: ../../source/documentation/firmware_setup.rst:756
+#: ../../source/documentation/firmware_setup.rst:757
+#: ../../source/documentation/firmware_setup.rst:762
+#: ../../source/documentation/firmware_setup.rst:763
+#: ../../source/documentation/firmware_setup.rst:833
+#: ../../source/documentation/firmware_setup.rst:861
+#: ../../source/documentation/firmware_setup.rst:912
+#: ../../source/documentation/firmware_setup.rst:964
+#: ../../source/documentation/firmware_setup.rst:965
+#: ../../source/documentation/firmware_setup.rst:1008
+#: ../../source/documentation/firmware_setup.rst:1087
+#: ../../source/documentation/firmware_setup.rst:1088
+msgid "\\-"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:58
+msgid "Instanz der Luxtronik-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:59
+msgid "``uart_id``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:61
+#: ../../source/documentation/firmware_setup.rst:619
+#: ../../source/documentation/firmware_setup.rst:625
+#: ../../source/documentation/firmware_setup.rst:631
+#: ../../source/documentation/firmware_setup.rst:691
+#: ../../source/documentation/firmware_setup.rst:834
+#: ../../source/documentation/firmware_setup.rst:862
+#: ../../source/documentation/firmware_setup.rst:867
+#: ../../source/documentation/firmware_setup.rst:913
+#: ../../source/documentation/firmware_setup.rst:918
+#: ../../source/documentation/firmware_setup.rst:966
+#: ../../source/documentation/firmware_setup.rst:972
+#: ../../source/documentation/firmware_setup.rst:1009
+#: ../../source/documentation/firmware_setup.rst:1014
+#: ../../source/documentation/firmware_setup.rst:1019
+#: ../../source/documentation/firmware_setup.rst:1024
+#: ../../source/documentation/firmware_setup.rst:1029
+#: ../../source/documentation/firmware_setup.rst:1034
+#: ../../source/documentation/firmware_setup.rst:1039
+#: ../../source/documentation/firmware_setup.rst:1044
+#: ../../source/documentation/firmware_setup.rst:1049
+#: ../../source/documentation/firmware_setup.rst:1089
+msgid "ja"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:64
+msgid ""
+"Konfigurierte :ref:`UART-Komponente <uart-component>` zum Abrufen der "
+"Daten von der Luxtronik Heizungssteuerung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:65
+msgid "``update_interval``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:66
+#: ../../source/documentation/firmware_setup.rst:72
+#: ../../source/documentation/firmware_setup.rst:78
+#: ../../source/documentation/firmware_setup.rst:84
+#: ../../source/documentation/firmware_setup.rst:618
+#: ../../source/documentation/firmware_setup.rst:624
+#: ../../source/documentation/firmware_setup.rst:630
+#: ../../source/documentation/firmware_setup.rst:865
+#: ../../source/documentation/firmware_setup.rst:916
+#: ../../source/documentation/firmware_setup.rst:969
+#: ../../source/documentation/firmware_setup.rst:1012
+#: ../../source/documentation/firmware_setup.rst:1017
+#: ../../source/documentation/firmware_setup.rst:1022
+#: ../../source/documentation/firmware_setup.rst:1027
+#: ../../source/documentation/firmware_setup.rst:1032
+#: ../../source/documentation/firmware_setup.rst:1037
+#: ../../source/documentation/firmware_setup.rst:1042
+#: ../../source/documentation/firmware_setup.rst:1047
+#: ../../source/documentation/firmware_setup.rst:1092
+#: ../../source/documentation/firmware_setup.rst:1098
+#: ../../source/documentation/firmware_setup.rst:1104
+#: ../../source/documentation/firmware_setup.rst:1110
+#: ../../source/documentation/firmware_setup.rst:1116
+#: ../../source/documentation/firmware_setup.rst:1122
+#: ../../source/documentation/firmware_setup.rst:1128
+#: ../../source/documentation/firmware_setup.rst:1134
+#: ../../source/documentation/firmware_setup.rst:1140
+msgid "Zahl"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:68
+msgid "Positive Zeitdauer"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:69
+msgid "60s"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:70
+msgid "Das Intervall, in dem die Komponente Daten vom Heizungssteuergerät abruft"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:71
+msgid "``request_delay``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:74
+msgid "0 bis 2000"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:75
+msgid "0"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:76
+msgid "Verzögerung in Millisekunden zwischen einzelnen Datensatz-Anfragen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:77
+msgid "``response_timeout``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:80
+msgid "500 bis 5000"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:81
+msgid "2000"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:82
+msgid ""
+"Maximale Zeit in Millisekunden, die nach einer Datensatz-Anfrage auf die "
+"Antwort gewartet wird, bevor ein Wiederholungsversuch gestartet wird"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:83
+msgid "``max_retries``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:86
+msgid "0 bis 15"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:87
+msgid "5"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:88
+msgid ""
+"Maximale Anzahl an Wiederholungsversuchen, bevor mit der nächsten "
+"Datensatz-Anfrage fortgefahren wird"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:89
+msgid "``include_datasets``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:90
+msgid "Zahlenliste"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:92
+msgid "1100, 1200, 1300, 1450, 1500, 1600, 1700, 3200, 3400, 3405, 3505"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:93
+msgid "Alle"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:94
+msgid "Datensätze, die angefragt werden sollen [#fn1]_"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:96
+msgid ""
+"Es sollte sicher gestellt sein, dass keine Sensoren von ausgelassenen "
+"Datensätzen konfiguriert sind, da diese anderenfalls keine Werte erhalten"
+" werden. Siehe Abschnitt `Sensoren <https://github.com/jensrossbach"
+"/esphome-luxtronik-v1#sensoren>`_ um mehr darüber zu erfahren, welche "
+"Sensoren in welchen Datensätzen enthalten sind."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:122
+msgid "UART-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:124
+msgid ""
+"Eine `UART-Komponente <https://www.esphome.io/components/uart.html>`_ ist"
+" für die korrekte Funktion der Luxtronik-Plattform zwingend erforderlich "
+"und muss daher immer hinzugefügt werden. Die seriellen "
+"Kommunikationsparameter (Baudrate, Datenbits, Stopbits und Parität) sind "
+"durch die Luxtronik V1 Heizungssteuerung fest vorgegeben und dürfen daher"
+" nicht verändert werden. Lediglich die RX- und TX-Pins können in "
+"Abhängigkeit von der verwendeten Hardware angepasst werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:127
+#: ../../source/documentation/firmware_setup.rst:611
+#: ../../source/documentation/firmware_setup.rst:683
+#: ../../source/documentation/firmware_setup.rst:741
+#: ../../source/documentation/firmware_setup.rst:821
+#: ../../source/documentation/firmware_setup.rst:826
+#: ../../source/documentation/firmware_setup.rst:849
+#: ../../source/documentation/firmware_setup.rst:854
+#: ../../source/documentation/firmware_setup.rst:900
+#: ../../source/documentation/firmware_setup.rst:905
+#: ../../source/documentation/firmware_setup.rst:951
+#: ../../source/documentation/firmware_setup.rst:956
+#: ../../source/documentation/firmware_setup.rst:996
+#: ../../source/documentation/firmware_setup.rst:1001
+#: ../../source/documentation/firmware_setup.rst:1074
+#: ../../source/documentation/firmware_setup.rst:1079
+msgid "Parameter"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:127
+#: ../../source/documentation/firmware_setup.rst:450
+#: ../../source/documentation/firmware_setup.rst:486
+#: ../../source/documentation/firmware_setup.rst:498
+#: ../../source/documentation/firmware_setup.rst:516
+#: ../../source/documentation/firmware_setup.rst:542
+msgid "Wert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:129
+msgid "Baudrate"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:129
+msgid "57600 Bits/s"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:131
+msgid "Datenbits"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:131
+msgid "8"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:133
+msgid "Stopbits"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:133
+msgid "1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:135
+msgid "Parität"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:135
+msgid "Keine"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:140
+msgid "Nachfolgend ein Beispiel für ein ESP32 NodeMCU, das den UART2 verwendet:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:154
+msgid "Time-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:156
+msgid ""
+"Eine `Time-Komponente <https://www.esphome.io/components/time>`_ ist "
+"nicht unbedingt erforderlich, wird aber empfohlen, wenn du die Fehler- "
+"und Abschaltungssensoren verwenden möchtest. Diese Sensoren liefern "
+"Zeitstempel und die Time-Komponente stellt sicher, dass die Zeitstempel "
+"der Luxtronik Heizungssteuerung anhand der richtigen Zeitzone "
+"interpretiert werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:160
+msgid "Nachfolgend ein Beispiel, das Home Assistant als Zeitquelle verwendet:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:169
+msgid "API/MQTT-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:171
+msgid ""
+"Eine `API-Komponente <https://www.esphome.io/components/api.html>`_ ist "
+"erforderlich, wenn der ESP in Home Assistant integriert werden soll. Für "
+"den Fall, dass eine alternative Hausautomatisierungs-Software verwendet "
+"werden soll, muss stattdessen eine `MQTT-Komponente "
+"<https://www.esphome.io/components/mqtt.html>`_ hinzugefügt werden. "
+"Allerdings funktionieren dann bestimmte Mechanismen wie das Überschreiben"
+" des Zählerstands oder das Wiederherstellen des letzten Zählerstands nach"
+" einem Neustart (siehe weiter unten für Details) u.U. nicht mehr."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:175
+msgid ""
+"Nachfolgend ein Beispiel für die Integration mit Home Assistant (und "
+"verschlüsselter API):"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:183
+msgid ""
+"Und hier ein Beispiel für die Verwendung mit einer alternativen "
+"Hausautomatisierungs-Software mittels MQTT:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:193
+msgid "WiFi-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:195
+msgid ""
+"Eine `WiFi-Komponente <https://www.esphome.io/components/wifi.html>`_ "
+"sollte vorhanden sein, da die Sensor-Werte ansonsten nicht ohne weiteres "
+"an ein anderes Gerät übertragen werden können."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:206
+msgid "Sensoren"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:208
+msgid ""
+"Die Luxtronik-Plattform stellt verschiedene Sensoren zur Verfügung, "
+"welche Daten von der Heizungssteuerung ausgeben. Alle Sensoren sind "
+"optional und können weggelassen werden, wenn sie nicht benötigt werden. "
+"Je nach Art der von der Luxtronik-Heizungssteuerung gelieferten Daten "
+"werden entweder numerische, binäre oder Textsensoren verwendet, um die "
+"Werte auszugeben."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:211
+msgid "Numerische Sensoren"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:213
+msgid "Die folgenden numerischen Sensoren können konfiguriert werden:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:216
+#: ../../source/documentation/firmware_setup.rst:288
+#: ../../source/documentation/firmware_setup.rst:328
+#: ../../source/documentation/firmware_setup.rst:360
+msgid "Sensor"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:216
+#: ../../source/documentation/firmware_setup.rst:288
+#: ../../source/documentation/firmware_setup.rst:328
+#: ../../source/documentation/firmware_setup.rst:360
+msgid "Geräteklasse"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:216
+#: ../../source/documentation/firmware_setup.rst:958
+#: ../../source/documentation/firmware_setup.rst:1081
+msgid "Einheit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:216
+#: ../../source/documentation/firmware_setup.rst:288
+#: ../../source/documentation/firmware_setup.rst:360
+msgid "Datensatz"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:218
+msgid "``flow_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:218
+#: ../../source/documentation/firmware_setup.rst:220
+#: ../../source/documentation/firmware_setup.rst:222
+#: ../../source/documentation/firmware_setup.rst:224
+#: ../../source/documentation/firmware_setup.rst:226
+#: ../../source/documentation/firmware_setup.rst:228
+#: ../../source/documentation/firmware_setup.rst:230
+#: ../../source/documentation/firmware_setup.rst:232
+#: ../../source/documentation/firmware_setup.rst:234
+#: ../../source/documentation/firmware_setup.rst:236
+#: ../../source/documentation/firmware_setup.rst:238
+#: ../../source/documentation/firmware_setup.rst:240
+#: ../../source/documentation/firmware_setup.rst:242
+#: ../../source/documentation/firmware_setup.rst:244
+#: ../../source/documentation/firmware_setup.rst:246
+#: ../../source/documentation/firmware_setup.rst:248
+#: ../../source/documentation/firmware_setup.rst:250
+#: ../../source/documentation/firmware_setup.rst:252
+#: ../../source/documentation/firmware_setup.rst:254
+#: ../../source/documentation/firmware_setup.rst:256
+#: ../../source/documentation/firmware_setup.rst:258
+msgid "``temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:218
+#: ../../source/documentation/firmware_setup.rst:220
+#: ../../source/documentation/firmware_setup.rst:222
+#: ../../source/documentation/firmware_setup.rst:224
+#: ../../source/documentation/firmware_setup.rst:226
+#: ../../source/documentation/firmware_setup.rst:228
+#: ../../source/documentation/firmware_setup.rst:230
+#: ../../source/documentation/firmware_setup.rst:232
+#: ../../source/documentation/firmware_setup.rst:234
+#: ../../source/documentation/firmware_setup.rst:236
+#: ../../source/documentation/firmware_setup.rst:238
+#: ../../source/documentation/firmware_setup.rst:240
+#: ../../source/documentation/firmware_setup.rst:242
+#: ../../source/documentation/firmware_setup.rst:244
+#: ../../source/documentation/firmware_setup.rst:246
+#: ../../source/documentation/firmware_setup.rst:248
+#: ../../source/documentation/firmware_setup.rst:250
+#: ../../source/documentation/firmware_setup.rst:252
+#: ../../source/documentation/firmware_setup.rst:254
+#: ../../source/documentation/firmware_setup.rst:256
+#: ../../source/documentation/firmware_setup.rst:258
+#: ../../source/documentation/firmware_setup.rst:970
+#: ../../source/documentation/firmware_setup.rst:1093
+#: ../../source/documentation/firmware_setup.rst:1099
+#: ../../source/documentation/firmware_setup.rst:1105
+#: ../../source/documentation/firmware_setup.rst:1111
+#: ../../source/documentation/firmware_setup.rst:1117
+#: ../../source/documentation/firmware_setup.rst:1123
+#: ../../source/documentation/firmware_setup.rst:1129
+#: ../../source/documentation/firmware_setup.rst:1135
+#: ../../source/documentation/firmware_setup.rst:1141
+msgid "°C"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:218
+#: ../../source/documentation/firmware_setup.rst:220
+#: ../../source/documentation/firmware_setup.rst:222
+#: ../../source/documentation/firmware_setup.rst:224
+#: ../../source/documentation/firmware_setup.rst:226
+#: ../../source/documentation/firmware_setup.rst:228
+#: ../../source/documentation/firmware_setup.rst:230
+#: ../../source/documentation/firmware_setup.rst:232
+#: ../../source/documentation/firmware_setup.rst:234
+#: ../../source/documentation/firmware_setup.rst:236
+#: ../../source/documentation/firmware_setup.rst:238
+#: ../../source/documentation/firmware_setup.rst:240
+msgid "1100"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:218
+msgid "Ist-Temperatur Vorlauf Heizkreis"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:220
+msgid "``return_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:220
+msgid "Ist-Temperatur Rücklauf Heizkreis"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:222
+msgid "``return_set_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:222
+msgid "Soll-Temperatur Rücklauf Heizkreis"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:224
+msgid "``hot_gas_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:224
+msgid "Temperatur Heißgas"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:226
+msgid "``outside_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:226
+msgid "Außentemperatur"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:228
+msgid "``hot_water_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:228
+msgid "Ist-Temperatur Brauchwarmwasser"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:230
+msgid "``hot_water_set_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:230
+msgid "Soll-Temperatur Brauchwarmwasser"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:232
+msgid "``heat_source_input_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:232
+msgid "Temperatur Wärmequelleneintritt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:234
+msgid "``heat_source_output_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:234
+msgid "Temperatur Wärmequellenaustritt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:236
+msgid "``mixed_circuit_1_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:236
+msgid "Ist-Temperatur Vorlauf Mischkreis 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:238
+msgid "``mixed_circuit_1_set_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:238
+msgid "Soll-Temperatur Vorlauf Mischkreis 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:240
+msgid "``remote_adjuster_temperature``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:240
+msgid "Temperatur Raumfernversteller"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:242
+msgid "``heating_curve_hc_return_offset``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:242
+#: ../../source/documentation/firmware_setup.rst:244
+#: ../../source/documentation/firmware_setup.rst:246
+#: ../../source/documentation/firmware_setup.rst:248
+#: ../../source/documentation/firmware_setup.rst:250
+#: ../../source/documentation/firmware_setup.rst:252
+#: ../../source/documentation/firmware_setup.rst:254
+#: ../../source/documentation/firmware_setup.rst:256
+#: ../../source/documentation/firmware_setup.rst:258
+msgid "3400"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:242
+#: ../../source/documentation/firmware_setup.rst:1096
+msgid ""
+"Abweichung der Rücklauf-Temperatur zu der Temperatur der Heizkreis-"
+"Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:244
+msgid "``heating_curve_hc_endpoint``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:244
+#: ../../source/documentation/firmware_setup.rst:1102
+msgid "Endpunkt der Heizkreis-Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:246
+msgid "``heating_curve_hc_parallel_shift``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:246
+#: ../../source/documentation/firmware_setup.rst:1108
+msgid "Parallelverschiebung der Heizkreis-Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:248
+msgid "``heating_curve_hc_night_setback``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:248
+#: ../../source/documentation/firmware_setup.rst:1114
+msgid "Nachtabsenkung der Heizkreis-Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:250
+msgid "``heating_curve_hc_constant_return``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:250
+#: ../../source/documentation/firmware_setup.rst:1120
+msgid "Festwert für den Rücklauf des Heizkreises"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:252
+msgid "``heating_curve_mc1_endpoint``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:252
+#: ../../source/documentation/firmware_setup.rst:1126
+msgid "Endpunkt der Mischkreis-1-Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:254
+msgid "``heating_curve_mc1_parallel_shift``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:254
+#: ../../source/documentation/firmware_setup.rst:1132
+msgid "Parallelverschiebung der Mischkreis-1-Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:256
+msgid "``heating_curve_mc1_night_setback``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:256
+#: ../../source/documentation/firmware_setup.rst:1138
+msgid "Nachtabsenkung der Mischkreis-1-Heizkurve"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:258
+msgid "``heating_curve_mc1_constant_flow``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:258
+#: ../../source/documentation/firmware_setup.rst:1144
+msgid "Festwert für den Vorlauf des Mischkreises 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:260
+msgid "``impulses_compressor_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:260
+#: ../../source/documentation/firmware_setup.rst:262
+#: ../../source/documentation/firmware_setup.rst:376
+#: ../../source/documentation/firmware_setup.rst:378
+#: ../../source/documentation/firmware_setup.rst:380
+#: ../../source/documentation/firmware_setup.rst:382
+#: ../../source/documentation/firmware_setup.rst:384
+#: ../../source/documentation/firmware_setup.rst:386
+#: ../../source/documentation/firmware_setup.rst:388
+msgid "1450"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:260
+msgid "Impulse Verdichter 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:262
+msgid "``impulses_compressor_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:262
+msgid "Impulse Verdichter 2"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:265
+msgid ""
+"Detaillierte Informationen zu den Konfigurationsmöglichkeiten der "
+"einzelnen Elemente findest du in der Dokumentation der `ESPHome "
+"Sensorkomponenten <https://www.esphome.io/components/sensor>`_."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:283
+msgid "Binäre Sensoren"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:285
+msgid "Die folgenden binären Sensoren können konfiguriert werden:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:290
+msgid "``defrost_brine_flow``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:290
+#: ../../source/documentation/firmware_setup.rst:292
+#: ../../source/documentation/firmware_setup.rst:294
+#: ../../source/documentation/firmware_setup.rst:296
+#: ../../source/documentation/firmware_setup.rst:298
+#: ../../source/documentation/firmware_setup.rst:300
+msgid "1200"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:290
+msgid "Abtau, Soledruck, Durchfluss"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:292
+msgid "``power_provider_lock_period``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:292
+msgid "``lock``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:292
+msgid "Sperrzeit EVU"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:294
+msgid "``low_pressure_state``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:294
+#: ../../source/documentation/firmware_setup.rst:296
+#: ../../source/documentation/firmware_setup.rst:298
+#: ../../source/documentation/firmware_setup.rst:322
+#: ../../source/documentation/firmware_setup.rst:330
+msgid "``problem``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:294
+msgid "Niederdruckpressostat"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:296
+msgid "``high_pressure_state``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:296
+msgid "Hodruckpressostat"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:298
+msgid "``engine_protection``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:298
+msgid "Motorschutz"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:300
+msgid "``external_power``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:300
+msgid "Fremdstromanode"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:302
+msgid "``defrost_valve``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:302
+#: ../../source/documentation/firmware_setup.rst:304
+#: ../../source/documentation/firmware_setup.rst:306
+#: ../../source/documentation/firmware_setup.rst:308
+#: ../../source/documentation/firmware_setup.rst:310
+#: ../../source/documentation/firmware_setup.rst:312
+#: ../../source/documentation/firmware_setup.rst:314
+#: ../../source/documentation/firmware_setup.rst:316
+#: ../../source/documentation/firmware_setup.rst:318
+#: ../../source/documentation/firmware_setup.rst:320
+#: ../../source/documentation/firmware_setup.rst:322
+#: ../../source/documentation/firmware_setup.rst:374
+msgid "1300"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:302
+msgid "Abtauventil"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:304
+msgid "``hot_water_pump``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:304
+#: ../../source/documentation/firmware_setup.rst:306
+#: ../../source/documentation/firmware_setup.rst:308
+#: ../../source/documentation/firmware_setup.rst:310
+#: ../../source/documentation/firmware_setup.rst:312
+#: ../../source/documentation/firmware_setup.rst:314
+#: ../../source/documentation/firmware_setup.rst:316
+#: ../../source/documentation/firmware_setup.rst:318
+#: ../../source/documentation/firmware_setup.rst:320
+msgid "``running``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:304
+msgid "Brauchwarmwasserumwälzpumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:306
+msgid "``heating_pump``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:306
+msgid "Heizungsumwälzpumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:308
+msgid "``floor_heating_pump``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:308
+msgid "Fußbodenheizungsumwälzpumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:310
+msgid "``housing_ventilation``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:310
+msgid "Ventilation Wärmepumpengehäuse"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:312
+msgid "``ventilation_pump``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:312
+msgid "Ventilator, Brunnen- oder Soleumwälzpumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:314
+msgid "``compressor_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:314
+msgid "Verdichter 1 in Wärmepumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:316
+msgid "``compressor_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:316
+msgid "Verdichter 2 in Wärmepumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:318
+msgid "``extra_pump``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:318
+msgid "Zusatzumwälzpumpe - Zirkulationspumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:320
+msgid "``secondary_heater_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:320
+msgid "Zweiter Wärmeerzeuger 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:322
+msgid "``secondary_heater_2_failure``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:322
+msgid "Zweiter Wärmeerzeuger 2 - Sammelstörung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:325
+msgid "Desweiteren kann folgender diagnostischer Binärsensor konfiguriert werden:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:330
+msgid "``device_communication``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:330
+msgid "Zeigt an, ob die Kommunikation mit dem Heizungssteuergerät funktioniert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:333
+msgid ""
+"Detaillierte Informationen zu den Konfigurationsmöglichkeiten der "
+"einzelnen Elemente findest du in der Dokumentation der `ESPHome "
+"Binärsensorkomponenten "
+"<https://www.esphome.io/components/binary_sensor>`_ und der `ESPHome "
+"Sensorkomponenten <https://www.esphome.io/components/sensor>`_."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:355
+msgid "Textsensoren"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:357
+msgid "Die folgenden Textsensoren können konfiguriert werden:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:362
+msgid "``device_type``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:362
+#: ../../source/documentation/firmware_setup.rst:364
+#: ../../source/documentation/firmware_setup.rst:366
+#: ../../source/documentation/firmware_setup.rst:368
+msgid "1700"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:362
+msgid "Wärmepumpentyp"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:364
+msgid "``firmware_version``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:364
+msgid "Software-Stand Firmware"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:366
+msgid "``bivalence_level``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:366
+msgid "Bivalenzstufe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:368
+msgid "``operational_state``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:368
+msgid "Betriebszustand"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:370
+msgid "``heating_mode``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:370
+msgid "3405"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:370
+msgid "Betriebsart Heizung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:372
+msgid "``hot_water_mode``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:372
+msgid "3505"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:372
+msgid "Betriebsart Brauchwarmwasser"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:374
+msgid "``mixer_1_state``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:374
+msgid "Zustand Mischer 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:376
+#: ../../source/documentation/firmware_setup.rst:531
+msgid "``operating_hours_compressor_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:376
+msgid "Betriebsstunden Verdichter 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:378
+#: ../../source/documentation/firmware_setup.rst:532
+msgid "``average_operating_time_compressor_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:378
+msgid "Durchschnittliche Laufzeit Verdichter 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:380
+#: ../../source/documentation/firmware_setup.rst:533
+msgid "``operating_hours_compressor_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:380
+msgid "Betriebsstunden Verdichter 2"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:382
+#: ../../source/documentation/firmware_setup.rst:534
+msgid "``average_operating_time_compressor_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:382
+msgid "Durchschnittliche Laufzeit Verdichter 2"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:384
+#: ../../source/documentation/firmware_setup.rst:535
+msgid "``operating_hours_secondary_heater_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:384
+msgid "Betriebsstunden Zweiter Wärmeerzeuger 1"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:386
+#: ../../source/documentation/firmware_setup.rst:536
+msgid "``operating_hours_secondary_heater_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:386
+msgid "Betriebsstunden Zweiter Wärmeerzeuger 2"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:388
+#: ../../source/documentation/firmware_setup.rst:537
+msgid "``operating_hours_heat_pump``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:388
+msgid "Betriebsstunden Wärmepumpe"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:390
+msgid "``error_1_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:390
+#: ../../source/documentation/firmware_setup.rst:392
+#: ../../source/documentation/firmware_setup.rst:394
+#: ../../source/documentation/firmware_setup.rst:396
+#: ../../source/documentation/firmware_setup.rst:398
+#: ../../source/documentation/firmware_setup.rst:400
+#: ../../source/documentation/firmware_setup.rst:402
+#: ../../source/documentation/firmware_setup.rst:404
+#: ../../source/documentation/firmware_setup.rst:406
+#: ../../source/documentation/firmware_setup.rst:408
+msgid "1500"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:390
+msgid "Fehler-Code #1 im Fehlerspreicher (ältester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:392
+msgid "``error_1_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:392
+#: ../../source/documentation/firmware_setup.rst:396
+#: ../../source/documentation/firmware_setup.rst:400
+#: ../../source/documentation/firmware_setup.rst:404
+#: ../../source/documentation/firmware_setup.rst:408
+#: ../../source/documentation/firmware_setup.rst:412
+#: ../../source/documentation/firmware_setup.rst:416
+#: ../../source/documentation/firmware_setup.rst:420
+#: ../../source/documentation/firmware_setup.rst:424
+#: ../../source/documentation/firmware_setup.rst:428
+msgid "``timestamp``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:392
+msgid "Fehlerzeitpunkt #1 im Fehlerspeicher (ältester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:394
+msgid "``error_2_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:394
+msgid "Fehler-Code #2 im Fehlerspreicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:396
+msgid "``error_2_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:396
+msgid "Fehlerzeitpunkt #2 im Fehlerspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:398
+msgid "``error_3_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:398
+msgid "Fehler-Code #3 im Fehlerspreicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:400
+msgid "``error_3_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:400
+msgid "Fehlerzeitpunkt #3 im Fehlerspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:402
+msgid "``error_4_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:402
+msgid "Fehler-Code #4 im Fehlerspreicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:404
+msgid "``error_4_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:404
+msgid "Fehlerzeitpunkt #4 im Fehlerspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:406
+msgid "``error_5_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:406
+msgid "Fehler-Code #5 im Fehlerspreicher (neuester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:408
+msgid "``error_5_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:408
+msgid "Fehlerzeitpunkt #5 im Fehlerspeicher (neuester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:410
+msgid "``deactivation_1_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:410
+#: ../../source/documentation/firmware_setup.rst:412
+#: ../../source/documentation/firmware_setup.rst:414
+#: ../../source/documentation/firmware_setup.rst:416
+#: ../../source/documentation/firmware_setup.rst:418
+#: ../../source/documentation/firmware_setup.rst:420
+#: ../../source/documentation/firmware_setup.rst:422
+#: ../../source/documentation/firmware_setup.rst:424
+#: ../../source/documentation/firmware_setup.rst:426
+#: ../../source/documentation/firmware_setup.rst:428
+msgid "1600"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:410
+msgid "Abschalt-Code #1 im Abschaltungsspeicher (ältester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:412
+msgid "``deactivation_1_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:412
+msgid "Abschaltzeitpunkt #1 im Abschaltungsspeicher (ältester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:414
+msgid "``deactivation_2_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:414
+msgid "Abschalt-Code #2 im Abschaltungsspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:416
+msgid "``deactivation_2_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:416
+msgid "Abschaltzeitpunkt #2 im Abschaltungsspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:418
+msgid "``deactivation_3_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:418
+msgid "Abschalt-Code #3 im Abschaltungsspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:420
+msgid "``deactivation_3_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:420
+msgid "Abschaltzeitpunkt #3 im Abschaltungsspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:422
+msgid "``deactivation_4_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:422
+msgid "Abschalt-Code #4 im Abschaltungsspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:424
+msgid "``deactivation_4_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:424
+msgid "Abschaltzeitpunkt #4 im Abschaltungsspeicher"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:426
+msgid "``deactivation_5_code``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:426
+msgid "Abschalt-Code #5 im Abschaltungsspeicher  (neuester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:428
+msgid "``deactivation_5_time``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:428
+msgid "Abschaltzeitpunkt #5 im Abschaltungsspeicher  (neuester)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:430
+msgid "``hot_water_off_time_week_start_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:430
+#: ../../source/documentation/firmware_setup.rst:432
+#: ../../source/documentation/firmware_setup.rst:434
+#: ../../source/documentation/firmware_setup.rst:436
+msgid "3200"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:430
+msgid "Tägliche Sperrzeit Brauchwarmwasser 1 Beginn"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:432
+msgid "``hot_water_off_time_week_end_1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:432
+msgid "Tägliche Sperrzeit Brauchwarmwasser 1 Ende"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:434
+msgid "``hot_water_off_time_week_start_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:434
+msgid "Tägliche Sperrzeit Brauchwarmwasser 2 Beginn"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:436
+msgid "``hot_water_off_time_week_end_2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:436
+msgid "Tägliche Sperrzeit Brauchwarmwasser 2 Ende"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:439
+msgid ""
+"Detaillierte Informationen zu den Konfigurationsmöglichkeiten der "
+"einzelnen Elemente findest du in der Dokumentation der `ESPHome "
+"Textsensorkomponenten <https://www.esphome.io/components/text_sensor>`_."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:443
+msgid ""
+"Alle Sensoren mit Zeitstempeln enthalten die Zeit als "
+"ISO-8601-Zeichenkette in koordinierter Weltzeit (UTC)."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:445
+msgid ""
+"Einige der Textsensoren liefern einen festen Satz an vordefinierten "
+"Werten. Diese Werte können mit einem `Lookup-Filter "
+"<https://www.esphome.io/components/text_sensor/#map>`_ in übersetzten "
+"Text umgewandelt werden. Die möglichen Werte werden im Folgenden "
+"beschrieben."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:447
+msgid "Der Sensor ``device_type`` bietet die folgenden Werte:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:452
+msgid "``ERC``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:452
+msgid "Nicht belegt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:454
+msgid "``SW1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:454
+msgid "Sole/Wasser 1 Verdichter"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:456
+msgid "``SW2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:456
+msgid "Sole/Wasser 2 Verdichter"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:458
+msgid "``WW1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:458
+msgid "Wasser/Wasser 1 Verdichter"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:460
+msgid "``WW2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:460
+msgid "Wasser/Wasser 2 Verdichter"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:462
+msgid "``L1I``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:462
+msgid "Luft/Wasser 1 Verdichter Innenaufstellung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:464
+msgid "``L2I``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:464
+msgid "Luft/Wasser 2 Verdichter Innenaufstellung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:466
+msgid "``L1A``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:466
+msgid "Luft/Wasser 1 Verdichter Außenaufstellung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:468
+msgid "``L2A``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:468
+msgid "Luft/Wasser 2 Verdichter Außenaufstellung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:470
+msgid "``KSW``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:470
+msgid "Kompaktheizzentrale Sole/Wasser"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:472
+msgid "``KLW``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:472
+msgid "Kompaktheizzentrale Luft/Wasser"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:474
+msgid "``SWC``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:474
+msgid "Sole/Wasser Compact"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:476
+msgid "``LWC``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:476
+msgid "Luft/Wasser Compact"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:478
+msgid "``L2G``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:478
+msgid "Luft/Wasser Großgerät 2 Verdichter"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:480
+msgid "``WZS``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:480
+msgid "Wärmezentrale Sole/Wasser"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:483
+msgid "Der Sensor ``bivalence_level`` bietet die folgenden Werte:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:488
+msgid "``single_compressor``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:488
+msgid "Ein Verdichter darf laufen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:490
+msgid "``dual_compressor``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:490
+msgid "Zwei Verdichter dürfen laufen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:492
+msgid "``additional_heater``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:492
+msgid "Zusätzlicher Wärmeerzeuger darf mitlaufen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:495
+msgid "Der Sensor ``operational_state`` bietet die folgenden Werte:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:500
+msgid "``standby``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:500
+msgid "Bereitschaft"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:502
+msgid "``heat``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:502
+msgid "Heizen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:504
+msgid "``hot_water``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:504
+msgid "Warmwasserzubereitung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:506
+msgid "``defrost``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:506
+msgid "Abtauen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:508
+msgid "``swimming_pool``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:508
+msgid "Schwimmbad"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:510
+msgid "``provider_lock``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:510
+msgid "EVU-Sperre"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:513
+msgid ""
+"Die Sensoren ``heating_mode`` und ``hot_water_mode`` bieten die folgenden"
+" Werte:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:518
+msgid "``auto``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:518
+#: ../../source/documentation/firmware_setup.rst:875
+#: ../../source/documentation/firmware_setup.rst:926
+msgid "Automatik"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:520
+msgid "``second_heater``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:520
+#: ../../source/documentation/firmware_setup.rst:877
+#: ../../source/documentation/firmware_setup.rst:928
+msgid "Zweiter Wärmeerzeuger"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:522
+msgid "``party``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:522
+#: ../../source/documentation/firmware_setup.rst:879
+#: ../../source/documentation/firmware_setup.rst:930
+msgid "Party"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:524
+msgid "``vacation``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:524
+#: ../../source/documentation/firmware_setup.rst:881
+#: ../../source/documentation/firmware_setup.rst:932
+msgid "Ferien"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:526
+msgid "``off``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:526
+#: ../../source/documentation/firmware_setup.rst:883
+#: ../../source/documentation/firmware_setup.rst:934
+msgid "Aus"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:529
+msgid "Die Sensoren"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:539
+msgid ""
+"unterstützen das zusätzliche Konfigurationselement ``duration_format``, "
+"mit dem angegeben werden kann, wie die Zeitspanne im Sensor formatiert "
+"wird. Das Konfigurationselement kann folgende Werte annehmen:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:544
+msgid "``iso_8601``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:544
+msgid ""
+"Die Zeitspanne wird als Zeichenkette mit einer Dauer nach ISO-8601 "
+"formatiert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:546
+msgid "``human_readable``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:546
+msgid ""
+"Die Zeitspanne wird als visuell lesbare Zeichenkette mit durch "
+"Doppelpunkte getrennte Stunden, Minuten und Sekunden formatiert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:549
+msgid ""
+"Wenn das Konfigurationselement weggelassen wird, wird der Wert "
+"``human_readable`` verwendet."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:597
+msgid "Aktoren"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:599
+msgid ""
+"Die Luxtronik-Plattform stellt Aktoren zur Verfügung, die für die Eingabe"
+" von Daten zur Programmierung der Luxtronik Heizungssteuerung dienen."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:602
+msgid "Zahlen-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:604
+msgid ""
+"Die Luxtronik Zahlen-Komponente nimmt Benutzereingaben entgegen, kann "
+"ihren internen Wert aber auch von einem Sensor der Luxtronik "
+"Heizungssteuerung übernehmen. Zudem kann ein Schalter für einen "
+"Editiermodus konfiguriert werden, um ein Überschreiben des Wertes bei "
+"einer Sensoraktualisierung zu vermeiden, solange man noch die Eingaben "
+"verändert, ohne diese an die Luxtronik Heizungssteuerung geschickt zu "
+"haben."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:606
+msgid ""
+"Zusätzlich zu allen Eigenschaften der `Zahlen-Komponente "
+"<https://www.esphome.io/components/number>`_ können noch folgende "
+"Einstellungen konfiguriert werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:617
+msgid "``min_value``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:620
+#: ../../source/documentation/firmware_setup.rst:626
+msgid "unbegrenzt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:622
+msgid "Kleinstmöglicher Eingabewert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:623
+msgid "``max_value``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:628
+msgid "Größtmöglicher Eingabewert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:629
+msgid "``step``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:632
+#: ../../source/documentation/firmware_setup.rst:1100
+#: ../../source/documentation/firmware_setup.rst:1106
+#: ../../source/documentation/firmware_setup.rst:1118
+#: ../../source/documentation/firmware_setup.rst:1124
+#: ../../source/documentation/firmware_setup.rst:1130
+#: ../../source/documentation/firmware_setup.rst:1142
+msgid ">= 0.0"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:633
+msgid "0.5"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:634
+msgid "Schrittweite für den Eingabewert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:635
+#: ../../source/documentation/firmware_setup.rst:695
+#: ../../source/documentation/firmware_setup.rst:747
+msgid "``set_action``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:636
+#: ../../source/documentation/firmware_setup.rst:696
+#: ../../source/documentation/firmware_setup.rst:748
+msgid "`Aktion <https://www.esphome.io/automations/actions#actions>`_"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:640
+#: ../../source/documentation/firmware_setup.rst:752
+msgid ""
+"Aktionen, die ausgeführt werden sollen, wenn der Wert von der "
+"Benutzeroberfläche aus geändert wird (der neue Wert steht Lambda-"
+"Funktionen in der Variable ``x`` zur Verfügung)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:641
+#: ../../source/documentation/firmware_setup.rst:701
+#: ../../source/documentation/firmware_setup.rst:753
+msgid "``data_source``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:646
+msgid ""
+"ID eines `Sensors <https://www.esphome.io/components/sensor>`_, der den "
+"Luxtronik-seitigen Wert zur Verfügung stellt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:647
+#: ../../source/documentation/firmware_setup.rst:759
+msgid "``edit_mode_switch``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:652
+#: ../../source/documentation/firmware_setup.rst:764
+msgid ""
+"ID eines `Schalters <https://www.esphome.io/components/switch>`_, der den"
+" Editiermodus steuert"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:654
+msgid ""
+"Die Luxtronik Zahlen-Komponente ist standardmäßig der Entitätenkategorie "
+"``config`` zugeordnet und besitzt die Geräteklasse ``temperature`` sowie "
+"die Einheit ``°C``. Diese Standardeigenschaften können bei Bedarf "
+"überschrieben werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:674
+msgid "Auswahl-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:676
+msgid ""
+"Die Luxtronik Auswahl-Komponente kann einerseits über die "
+"Benutzeroberfläche gesteuert werden, andererseits die aktuelle Auswahl "
+"aber auch von einem Sensor der Luxtronik Heizungssteuerung übernehmen."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:678
+msgid ""
+"Zusätzlich zu allen Eigenschaften der `Auswahl-Komponente "
+"<https://www.esphome.io/components/select>`_ können noch folgende "
+"Einstellungen konfiguriert werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:689
+msgid "``options``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:690
+msgid "Liste"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:694
+msgid "Liste der Auswahlmöglichkeiten"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:700
+msgid ""
+"Aktionen, die ausgeführt werden sollen, wenn die Auswahl von der "
+"Benutzeroberfläche aus geändert wird (Lambda-Funktionen steht der Name "
+"der neuen Auswahl in der Variable ``x`` und der Index der neuen Auswahl "
+"in der Variable ``i`` zur Verfügung)"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:706
+msgid ""
+"ID eines `Text-Sensors <https://www.esphome.io/components/text_sensor>`_,"
+" der die Luxtronik-seitige Auswahl zur Verfügung stellt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:708
+msgid ""
+"Die Luxtronik Auswahl-Komponente ist standardmäßig der Entitätenkategorie"
+" ``config`` zugeordnet. Diese Standardeigenschaft kann bei Bedarf "
+"überschrieben werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:732
+msgid "Zeitauswahl-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:734
+msgid ""
+"Die Luxtronik Zeitauswahl-Komponente nimmt Benutzereingaben entgegen, "
+"kann ihren internen Wert aber auch von einem Sensor der Luxtronik "
+"Heizungssteuerung übernehmen. Zudem kann ein Schalter für einen "
+"Editiermodus konfiguriert werden, um ein Überschreiben des Wertes bei "
+"einer Sensoraktualisierung zu vermeiden, solange man noch die Eingaben "
+"verändert, ohne diese an die Luxtronik Heizungssteuerung geschickt zu "
+"haben."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:736
+msgid ""
+"Zusätzlich zu allen Eigenschaften der `Datums-/Zeitauswahl-Komponente "
+"<https://www.esphome.io/components/datetime>`_ können noch folgende "
+"Einstellungen konfiguriert werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:758
+msgid ""
+"ID eines `Text Sensors <https://www.esphome.io/components/text_sensor>`_,"
+" der den Luxtronik-seitigen Wert zur Verfügung stellt"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:766
+msgid ""
+"Die Luxtronik Zeitauswahl-Komponente ist standardmäßig der "
+"Entitätenkategorie ``config`` zugeordnet. Diese Standardeigenschaft kann "
+"bei Bedarf überschrieben werden."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:780
+msgid "Klima-Komponente"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:782
+msgid ""
+"Die Luxtronik Klima-Komponente kann zur Steuerung der "
+"Brauchwarmwasserzubereitung verwendet werden und ermöglicht es, die "
+"Brauchwarmwasserzubereitung über eine Thermostat-ähnliche "
+"Benutzeroberfläche zu bedienen."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:784
+msgid ""
+"Alle Eigenschaften der `Klima-Komponente "
+"<https://esphome.io/components/climate>`_ können konfiguriert werden, "
+"lediglich die Wertebereiche für ``visual.min_temperature`` und "
+"``visual.max_temperature`` sind auf die Bereiche 30.0 bis 50.0 und 45.0 "
+"bis 65.0 eingeschränkt."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:788
+msgid ""
+"Die Luxtronik Klima-Komponente verwendet die Sensoren "
+"``hot_water_temperature``, ``hot_water_set_temperature``, "
+"``hot_water_mode`` und ``operational_state``. Um eine reibungslose "
+"Funktion der Komponente zu ermöglichen, müssen daher die genannten "
+"Sensoren konfiguriert sein. Solltest du einzelne dieser Sensoren in "
+"deiner Hausautomatisierungs-Software nicht benötigen, deklariere sie in "
+"diesem Fall als \"intern\" statt sie aus der Konfiguration zu löschen "
+"(siehe Konfigurationsvariable ``internal`` in der Dokumentation der "
+"`ESPHome Sensorkomponenten <https://www.esphome.io/components/sensor>`_)."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:806
+msgid "Aktionen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:808
+msgid ""
+"Die Luxtronik-Plattform stellt verschiedene Aktionen zur Verfügung, um "
+"das Verhalten zu steuern oder die Luxtronik Heizungssteuerung zu "
+"programmieren."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:811
+msgid "Datensätze explizit anfragen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:818
+msgid ""
+"Diese diagnostische Aktion kann verwendet werden, um abseits der "
+"regulären Aktualisierungsintervalle die konfigurierten Datensätze "
+"explizit anzufragen."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:835
+#: ../../source/documentation/firmware_setup.rst:863
+#: ../../source/documentation/firmware_setup.rst:914
+#: ../../source/documentation/firmware_setup.rst:967
+#: ../../source/documentation/firmware_setup.rst:1010
+#: ../../source/documentation/firmware_setup.rst:1090
+msgid "ID der :ref:`Luxtronik-Komponente <luxtronik-component>`"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:838
+msgid "Betriebsart der Heizung setzen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:846
+msgid "Setzt die Betriebsart der Heizung auf den angegebenen Modus."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:864
+#: ../../source/documentation/firmware_setup.rst:915
+msgid "``mode``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:866
+#: ../../source/documentation/firmware_setup.rst:917
+msgid "``0``, ``1``, ``2``, ``3``, ``4``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:868
+msgid "Betriebsart der Heizung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:870
+#: ../../source/documentation/firmware_setup.rst:921
+msgid "Folgende Betriebsarten werden unterstützt:"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:873
+#: ../../source/documentation/firmware_setup.rst:924
+msgid "Betriebsart"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:875
+#: ../../source/documentation/firmware_setup.rst:926
+msgid "``0``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:877
+#: ../../source/documentation/firmware_setup.rst:928
+msgid "``1``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:879
+#: ../../source/documentation/firmware_setup.rst:930
+msgid "``2``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:881
+#: ../../source/documentation/firmware_setup.rst:932
+msgid "``3``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:883
+#: ../../source/documentation/firmware_setup.rst:934
+msgid "``4``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:886
+#: ../../source/documentation/firmware_setup.rst:937
+#: ../../source/documentation/firmware_setup.rst:975
+msgid ""
+"Anstelle eines festen Zahlenwerts kann auch ein Lambda-Ausdruck verwendet"
+" werden, der den zu übergebenden Wert zurückgibt."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:889
+msgid "Betriebsart für die Brauchwarmwasserzubereitung setzen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:897
+msgid ""
+"Setzt die Betriebsart für die Brauchwarmwasserzubereitung auf den "
+"angegebenen Modus."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:919
+msgid "Betriebsart für die Warmwasserzubereitung"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:940
+msgid "Soll-Temperatur für Brauchwarmwasser setzen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:948
+msgid "Setzt die Soll-Temperatur für Brauchwarmwasser auf den angegebenen Wert."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:968
+msgid "``value``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:971
+msgid "30.0 bis 65.0"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:973
+msgid "Zielwert für die Soll-Temperatur des Brauchwarmwassers"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:978
+msgid "Tägliche Brauchwarmwasser-Sperrzeiten setzen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:993
+msgid "Setzt die täglichen Sperrzeiten für die Warmwasserzubereitung."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1011
+msgid "``start_1_hour``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1013
+#: ../../source/documentation/firmware_setup.rst:1023
+#: ../../source/documentation/firmware_setup.rst:1033
+#: ../../source/documentation/firmware_setup.rst:1043
+msgid "0 bis 23"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1015
+msgid "Stundenwert des Beginns der ersten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1016
+msgid "``start_1_minute``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1018
+#: ../../source/documentation/firmware_setup.rst:1028
+#: ../../source/documentation/firmware_setup.rst:1038
+#: ../../source/documentation/firmware_setup.rst:1048
+msgid "0 bis 59"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1020
+msgid "Minutenwert des Beginns der ersten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1021
+msgid "``end_1_hour``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1025
+msgid "Stundenwert des Endes der ersten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1026
+msgid "``end_1_minute``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1030
+msgid "Minutenwert des Endes der ersten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1031
+msgid "``start_2_hour``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1035
+msgid "Stundenwert des Beginns der zweiten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1036
+msgid "``start_2_minute``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1040
+msgid "Minutenwert des Beginns der zweiten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1041
+msgid "``end_2_hour``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1045
+msgid "Stundenwert des Endes der zweiten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1046
+msgid "``end_2_minute``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1050
+msgid "Minutenwert des Endes der zweiten Sperrzeit"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1052
+#: ../../source/documentation/firmware_setup.rst:1146
+msgid ""
+"Anstelle eines festen Zahlenwerts kann bei allen Parametern auch ein "
+"Lambda-Ausdruck verwendet werden, der den zu übergebenden Wert "
+"zurückgibt."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1055
+msgid "Heizkurven setzen"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1071
+msgid "Setzt einige oder alle Aspekte der Heizkurven."
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1091
+msgid "``hc_return_offset``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1094
+msgid "-5.0 |nbsp| bis |nbsp| 5.0"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1097
+msgid "``hc_endpoint``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1103
+msgid "``hc_parallel_shift``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1109
+msgid "``hc_night_setback``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1112
+#: ../../source/documentation/firmware_setup.rst:1136
+msgid "<= 0.0"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1115
+msgid "``hc_const_return``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1121
+msgid "``mc1_endpoint``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1127
+msgid "``mc1_parallel_shift``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1133
+msgid "``mc1_night_setback``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1139
+msgid "``mc1_const_flow``"
+msgstr ""
+
+#: ../../source/documentation/firmware_setup.rst:1150
+msgid ""
+"Obwohl alle Heizkurven-Parameter optional sind, sollte aber mindestens "
+"ein Parameter angegeben werden, damit die Aktion Sinn macht. Fehlende "
+"Werte werden durch die aktuellen Werte der entsprechenden Sensoren "
+"ersetzt. Damit dies funktioniert, müssen alle relevanten Sensoren "
+"konfiguriert sein. Solltest du einzelne Sensoren der Heizkurven in deiner"
+" Hausautomatisierungs-Software nicht benötigen, deklariere sie in diesem "
+"Fall als \"intern\" statt sie aus der Konfiguration zu löschen (siehe "
+"Konfigurationsvariable ``internal`` in der Dokumentation der `ESPHome "
+"Sensorkomponenten <https://www.esphome.io/components/sensor>`_)."
+msgstr ""
+
+#~ msgid "`device_communication`"
+#~ msgstr ""
+
+#~ msgid "`problem`"
+#~ msgstr ""
+
+#~ msgid "Abschalt-Code #1 im Abschaltungsspeicher"
+#~ msgstr ""
+
+#~ msgid "Abschaltzeitpunkt #1 im Abschaltungsspeicher"
+#~ msgstr ""
+
+#~ msgid "Abschalt-Code #5 im Abschaltungsspeicher"
+#~ msgstr ""
+
+#~ msgid "Abschaltzeitpunkt #5 im Abschaltungsspeicher"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Einige der Textsensoren liefern einen "
+#~ "festen Satz an vordefinierten Werten. "
+#~ "Diese Werte können mit einem Lookup-"
+#~ "Filter in übersetzten Text umgewandelt "
+#~ "werden. Die möglichen Werte werden im"
+#~ " Folgenden beschrieben."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Setzt die Soll-Temperatur für "
+#~ "Brauchwarmwasser auf den angegebenen Wert "
+#~ "in °C."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Abweichung der Rücklauf-Temperatur zu "
+#~ "der Temperatur der Heizkreis-Heizkurve "
+#~ "in °C"
+#~ msgstr ""
+
+#~ msgid "Endpunkt der Heizkreis-Heizkurve in °C"
+#~ msgstr ""
+
+#~ msgid "Parallelverschiebung der Heizkreis-Heizkurve in °C"
+#~ msgstr ""
+
+#~ msgid "Nachtabsenkung der Heizkreis-Heizkurve in °C"
+#~ msgstr ""
+
+#~ msgid "Festwert für den Rücklauf des Heizkreises in °C"
+#~ msgstr ""
+
+#~ msgid "Endpunkt der Mischkreis-1-Heizkurve in °C"
+#~ msgstr ""
+
+#~ msgid "Parallelverschiebung der Mischkreis-1-Heizkurve in °C"
+#~ msgstr ""
+
+#~ msgid "Nachtabsenkung der Mischkreis-1-Heizkurve in °C"
+#~ msgstr ""
+
+#~ msgid "Festwert für den Vorlauf des Mischkreises 1 in °C"
+#~ msgstr ""
+
+#~ msgid "Zielwert für die Soll-Temperatur des Brauchwarmwassers in °C"
+#~ msgstr ""
+
