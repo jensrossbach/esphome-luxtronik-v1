@@ -1,0 +1,174 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024-2026, Jens-Uwe Rossbach
+# This file is distributed under the same license as the ESPHome Luxtronik
+# V1 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ESPHome Luxtronik V1 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 11:22+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/documentation/hardware_setup.rst:5
+msgid "Hardware-Aufbau"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:7
+msgid ""
+"Obwohl sich dieses Projekt hauptsächlich auf die Software-Implementierung"
+" konzentriert, habe ich auch einen möglichen Hardware-Aufbau "
+"dokumentiert. Dabei gibt es verschiedenen Möglichkeiten für den Aufbau, "
+"insbesondere in Hinblick auf den verwendeten Mikrocontroller (z.B. "
+"ESP8266 oder ESP32) und die Art und Weise, wie der Mikrocontroller mit "
+"dem Luxtronik Heizungssteuergerät verbunden wird."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:11
+msgid ""
+"Grundsätzlich kann sowohl ein ESP8266 als auch ein ESP32 verwendet "
+"werden. Letzterer ist dabei besser geeignet, da er über mehrere Hardware-"
+"UARTs verfügt. Der ESP8266 verfügt dagegen nur über einen einzigen "
+"bidirektionalen Hardware-UART, der standardmäßig für das Logging über USB"
+" verwendet wird. Bei Verwendung eines ESP8266 muss man daher entweder auf"
+" das USB-Logging verzichten oder Software-UART verwenden (welches "
+"unzuverlässiger ist)."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:13
+msgid ""
+"Der ESP-Mikrocontroller kann aufgrund der unterschiedlichen "
+"Spannungspegel nicht direkt an die RS-232-Schnittstelle des Luxtronik "
+"Heizungssteuergeräts angeschlossen werden. Stattdessen wird ein "
+"MAX3232-IC benötigt, um zwischen den unterschiedlichen Spannungspegeln "
+"auf Luxtronik- und Mikrocontroller-Seite zu konvertieren. Es gibt fertige"
+" Seriell-zu-TTL Konvertierungsmodulplatinen, die mit einem MAX3232-IC und"
+" einem DE-9 (auch D-Sub 9) Stecker ausgestattet sind. Auf der "
+"RS-232-Seite haben diese Module einen (meist weiblichen) DE-9-Stecker (an"
+" dem aber nur GND, RX und TX verbunden sind) und auf der TTL-Seite haben "
+"sie 4 Pins - VCC und GND für die Stromversorgung des Chips sowie RX und "
+"TX für die Datenübertragung. Diese Pins müssen mit den entsprechenden "
+"Pins des Mikrocontrollers verbunden werden. Der folgende Steckplatinen-"
+"Schaltplan zeigt ein Beispiel für einen Versuchsaufbau mit einem ESP32 "
+"NodeMCU Entwicklungsboard als Mikrocontroller."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:17
+msgid ""
+"Verbinde den VCC-Pin mit dem 3V3-Pin des ESP-Mikrocontrollers und nicht "
+"mit dem 5V-Pin. Dadurch wird sichergestellt, dass die RX- und TX-Pins "
+"ebenfalls einen Spannungspegel von 3,3V haben und die GPIO-Pins des "
+"Mikrocontrollers nicht beschädigt werden."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:19
+msgid "Breadboard Schematic"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:24
+msgid ""
+"Normalerweise möchte man den Mikrocontroller außerhalb des "
+"Wärmepumpengehäuses platzieren, um einen besseren Wi-Fi-Empfang und eine "
+"einfachere Wartung zu ermöglichen. Es gibt zwei Möglichkeiten, wo die "
+"„lange“ Verkabelung zwischen dem Mikrocontroller-Aufbau und der Luxtronik"
+" platziert werden kann:"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:26
+msgid ""
+"Serielles Kabel (fertig oder selbst gebaut), das zwischen dem "
+"MAX3232-Modul und der RS-232-Schnittstelle der Luxtronik angeschlossen "
+"wird"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:27
+msgid ""
+"Vier-adriges Kabel zwischen dem Mikrocontroller und dem MAX3232-Modul "
+"(letzteres wird direkt an die RS-232-Schnittstelle der Luxtronik "
+"angeschlossen)"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:29
+msgid ""
+"Die meisten im Internet beschriebenen Aufbauten verwenden Option 1, aber "
+"ich hatte mich bei meinem ersten (und bisher einzigen) Prototypen für "
+"Option 2 entschieden. Als Kabel habe ich ein handelsübliches 4-adriges "
+"Telefonverlegekabel verwendet. Diese Kabel haben zwei verdrillte "
+"Adernpaare (rot + schwarz und weiß + gelb). Die roten und schwarzen Adern"
+" sind prädestiniert für VCC bzw. GND. Ich habe dann gelb für RX und weiß "
+"für TX gewählt (dieselbe Farbgebung wie im Schaltplan). Die Adern haben "
+"jeweils einen Durchmesser von 0,6 mm, sodass der Spannungsabfall bei 3,3V"
+" und der sehr geringen Stromstärke bei einer Kabellänge von 2-4 Metern "
+"vernachlässigbar ist."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:31
+msgid ""
+"Ich habe die Drähte an einem Ende des Kabels direkt an die TTL-Pins der "
+"MAX3232-Modulplatine gelötet und diese dann direkt an die Luxtronik "
+"RS-232-Schnittstelle angeschlossen (mit einem kleinen Nullmodem-Adapter "
+"dazwischen, siehe Tipp unten). Für den Mikrocontroller-Aufbau habe ich "
+"Buchsenleisten sowie Leiterplatten-Schraubklemmenblöcke auf eine "
+"Lochrasterplatine gelötet und die entsprechenden Pins angeschlossen. An "
+"die Buchsenleisten habe ich eine ESP32 NodeMCU-Entwicklungsplatine "
+"angeschlossen und konnte dann die Drähte des Telefonkabels einfach an die"
+" Schraubklemmen anschließen, nachdem ich das Kabel durch die Durchlässe "
+"des Wärmepumpengehäuses geführt hatte."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:33
+msgid ""
+"Da Option 2 wesentlich anfälliger für Störeinflüsse ist (geringer "
+"Spannungshub, hohe Wahrscheinlichkeit für Spannungseinbrüche, kleine "
+"Rauschmarge, unipolare Spannung etc.), würde ich mittlerweile aber nicht "
+"mehr zu dieser Option raten, auch wenn diese einfacher zu realisieren und"
+" günstiger ist."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:37
+msgid ""
+"Die meisten Quellen im Internet geben an, dass das serielle Kabel zur "
+"Verbindung des Empfängers mit der Luxtronik-Heizungssteuerung ein Kabel "
+"mit einer 1:1-Belegung der RX- und TX-Pins sein muss. Dies scheint jedoch"
+" von der seriellen Schnittstelle abzuhängen, die auf der Empfängerseite "
+"verwendet wird. In meinem Fall musste ich einen Nullmodem-Adapter "
+"verwenden, der die RX- und TX-Pins vertauscht, um das Ganze zum Laufen zu"
+" bringen."
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:39
+msgid ""
+"Es gibt bereits ähnliche Projekte zum Auslesen der seriellen "
+"Schnittstelle des Luxtronik V1 Heizungssteuergerätes. Diese Projekte "
+"haben gute Dokumentationen der erforderlichen Hardware-Einrichtung, also "
+"schaue dir bitte auch diese hilfreichen Ressourcen im Internet an:"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:41
+msgid "https://github.com/CBrosius/luxtronik_v1"
+msgstr ""
+
+#: ../../source/documentation/hardware_setup.rst:42
+msgid "https://wiki.fhem.de/wiki/Luxtronik_1_in_FHEM (nicht ESPHome-basiert)"
+msgstr ""
+
+#~ msgid "Steckplatinen-Schaltplan"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "4-adriges Kabel zwischen dem Mikrocontroller"
+#~ " und dem MAX3232-Modul (letzteres wird "
+#~ "direkt an die RS-232-Schnittstelle der "
+#~ "Luxtronik angeschlossen)"
+#~ msgstr ""
+
